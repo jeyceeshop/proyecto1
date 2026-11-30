@@ -30,7 +30,7 @@ Para publicar datos del equipo, completa los campos de `equipo` en `js/main.js` 
 
 El portafolio público funciona con el listado local mientras falte la configuración de Supabase. El portal habilita el formulario de acceso cuando están configurados la URL del proyecto y su clave pública.
 
-1. Crea un proyecto Supabase y ejecuta `supabase/schema.sql` una vez en **SQL Editor** antes de cargar datos.
+1. Crea un proyecto Supabase y ejecuta `supabase/schema.sql` una vez en **SQL Editor** y luego `supabase/evidence-subject.sql` antes de cargar datos. Si ya instalaste el esquema, ejecuta solo `supabase/evidence-subject.sql` antes de actualizar el portal. Las evidencias existentes quedan asignadas a Habilidades Digitales.
 2. En **Authentication**, desactiva el registro público, configura el dominio de Vercel como **Site URL** y permite únicamente las URLs locales y de producción que utilizarás para flujos de Auth. La recuperación de contraseña desde el portal queda pendiente.
 3. Crea las cinco cuentas desde **Authentication → Users** mediante el flujo administrativo. Comparte el acceso de manera individual. Para cada cuenta, ejecuta la siguiente consulta desde el editor SQL sustituyendo el UUID, nombre y carrera. Usa el rol `coordinator` para la persona designada y `student` para las otras cuatro.
 

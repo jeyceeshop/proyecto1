@@ -2,6 +2,13 @@ import { conectarSupabase } from './supabase-config.js';
 
 const $ = selector => document.querySelector(selector);
 const estados = { pending: 'Pendiente', approved: 'Aprobada', rejected: 'Rechazada' };
+const materias = {
+  matematica: 'Matemática',
+  'redaccion-de-informe': 'Redacción de Informe',
+  ingles: 'Inglés',
+  'habilidades-digitales': 'Habilidades Digitales',
+};
+const materiaAnterior = 'habilidades-digitales';
 const unidades = ['I', 'II', 'III', 'IV', 'V'];
 const originales = 'evidencias-originales';
 const publicaciones = 'evidencias-publicadas';
@@ -123,7 +130,7 @@ function tarjetas(items, coordinacion = false) {
       });
     });
     acciones.append(archivo);
-    tarjeta.append(nodo('h4', item.title), nodo('p', `Unidad ${item.unit} · ${autor} · ${fecha}`),
+    tarjeta.append(nodo('h4', item.title), nodo('p', `${materias[item.subject ?? materiaAnterior]} · Unidad ${item.unit} · ${autor} · ${fecha}`),
       nodo('p', `${estados[item.status]} · ${item.file_name}`, `badge-${item.status}`),
       nodo('p', item.description), nodo('p', `Lo que aprendí: ${item.learning}`));
     if (item.rejection_reason) tarjeta.append(nodo('p', `Motivo: ${item.rejection_reason}`));
@@ -150,6 +157,7 @@ function abrirEditor(item) {
   formulario.elements.archivo.required = !item;
   if (item) {
     formulario.elements.titulo.value = item.title;
+    formulario.elements.materia.value = item.subject ?? materiaAnterior;
     formulario.elements.unidad.value = item.unit;
     formulario.elements.descripcion.value = item.description;
     formulario.elements.aprendizaje.value = item.learning;
@@ -178,12 +186,16 @@ async function guardar() {
   const parametros = {
     evidence_id: editando?.id || crypto.randomUUID(),
     evidence_title: datos.get('titulo').trim(),
+    evidence_subject: datos.get('materia'),
     evidence_unit: datos.get('unidad'),
     evidence_description: datos.get('descripcion').trim(),
     evidence_learning: datos.get('aprendizaje').trim(),
   };
   if (!parametros.evidence_title || !parametros.evidence_description || !parametros.evidence_learning) {
     throw new Error('Completa el título, la descripción y lo que aprendiste.');
+  }
+  if (!Object.hasOwn(materias, parametros.evidence_subject)) {
+    throw new Error('Selecciona una materia.');
   }
   if (editando) {
     valor(await cliente.rpc('edit_evidence', parametros));
@@ -293,6 +305,9 @@ async function mostrarSesion(sesion) {
   informar('');
 }
 
+for (const [valorMateria, nombre] of Object.entries(materias)) {
+  formulario.elements.materia.add(new Option(nombre, valorMateria));
+}
 unidades.forEach(unidad => {
   filtroUnidad.add(new Option('Unidad ' + unidad, unidad));
   formulario.elements.unidad.add(new Option('Unidad ' + unidad, unidad));
