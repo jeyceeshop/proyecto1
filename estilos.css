@@ -384,3 +384,10 @@ dialog::backdrop { background: #040b16b8; }
   padding-block: 12px;
 }
 .portfolio-page .team-card { border-radius: 4px; }
+
+.subject-nav, .subject-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
