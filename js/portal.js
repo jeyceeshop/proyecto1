@@ -36,7 +36,6 @@ let archivosSeleccionados = [];
 let revisando;
 let decision;
 let operacionEnCurso = false;
-let abrirCargaAlEntrar = new URLSearchParams(location.search).get('subir') === '1';
 
 function nodo(tag, texto, clase) {
   const elemento = document.createElement(tag);
@@ -172,6 +171,7 @@ function abrirEditor(item) {
   formulario.reset();
   informar('', '#editor-estado');
   $('#editor-titulo').textContent = item ? traducir('Editar evidencia') : traducir('Nueva evidencia');
+  $('#editor-propietario').textContent = traducir('Esta evidencia se guarda en el perfil de {0}.', perfil.full_name);
   $('#campo-archivo').hidden = Boolean(item);
   archivosSeleccionados = [];
   mostrarArchivos();
@@ -361,10 +361,6 @@ async function mostrarSesion(sesion) {
   await cargarPanel();
   $('#panel').hidden = false;
   informar('');
-  if (abrirCargaAlEntrar) {
-    abrirCargaAlEntrar = false;
-    abrirEditor(null);
-  }
 }
 
 for (const [valorMateria, nombre] of Object.entries(materias)) {

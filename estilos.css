@@ -542,15 +542,3 @@ dialog::backdrop { background: #040b16b8; }
 
 .research-authors { margin: 0; padding: 0; list-style: none; }
 .team-skills { margin: 6px 0; padding-inline-start: 23px; list-style: disc; color: var(--secundario); }
-
-.portfolio-member-filter { display: grid; gap: 5px; max-width: 24rem; margin-top: 16px; }
-.portfolio-member-filter select {
-  width: 100%;
-  min-height: 44px;
-  padding: 6px 10px;
-  color: var(--texto);
-  background: var(--superficie);
-  border: 1px solid var(--borde);
-  border-radius: 8px;
-}
-.team-card .panel-actions { margin-top: 14px; }
