@@ -9,6 +9,9 @@ menu.addEventListener('click', () => abrirMenu(menu.getAttribute('aria-expanded'
 navegacion.addEventListener('click', evento => {
   if (evento.target.closest('a')) abrirMenu(false);
 });
+document.addEventListener('click', evento => {
+  if (!menu.contains(evento.target) && !navegacion.contains(evento.target)) abrirMenu(false);
+});
 document.addEventListener('keydown', evento => {
   if (evento.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
     abrirMenu(false);
@@ -17,18 +20,60 @@ document.addEventListener('keydown', evento => {
 });
 matchMedia('(min-width: 1200px)').addEventListener('change', () => abrirMenu(false));
 
-document.querySelector('[data-year]').textContent = new Date().getFullYear();
+document.querySelectorAll('[data-year]').forEach(anio => { anio.textContent = new Date().getFullYear(); });
 
 // Marcar la sección que ha pasado por debajo del encabezado fijo.
 const enlacesDeSeccion = [...document.querySelectorAll('.section-nav a[href^="#"]')];
 const secciones = enlacesDeSeccion.map(enlace => document.querySelector(enlace.hash));
 const encabezado = document.querySelector('.site-header');
 const indiceInvestigacion = document.querySelector('.research-index');
+const botonIndice = document.querySelector('#indice-toggle');
+const textoIndice = document.querySelector('#indice-seccion');
+const inicioInvestigacion = document.querySelector('.research-content > section');
+const indiceAmplio = matchMedia('(min-width: 880px)');
+
+function abrirIndice(abierto) {
+  indiceInvestigacion.classList.toggle('index-open', abierto);
+  botonIndice.setAttribute('aria-expanded', String(abierto));
+  if (abierto) {
+    const lista = document.querySelector('#indice-enlaces');
+    const activo = lista.querySelector('[aria-current="location"]');
+    if (activo) lista.scrollTop += activo.getBoundingClientRect().top - lista.getBoundingClientRect().top - 6;
+  }
+}
+
+if (botonIndice) {
+  indiceInvestigacion.classList.add('index-interactive');
+  botonIndice.hidden = false;
+  botonIndice.addEventListener('click', () => abrirIndice(botonIndice.getAttribute('aria-expanded') === 'false'));
+  indiceAmplio.addEventListener('change', () => abrirIndice(false));
+  indiceInvestigacion.addEventListener('keydown', evento => {
+    if (evento.key === 'Escape' && botonIndice.getAttribute('aria-expanded') === 'true') {
+      abrirIndice(false);
+      botonIndice.focus();
+    }
+  });
+  indiceInvestigacion.addEventListener('click', evento => {
+    const enlace = evento.target.closest('a');
+    if (!enlace || indiceAmplio.matches) return;
+    abrirIndice(false);
+    const destino = document.getElementById(enlace.hash.slice(1));
+    if (destino === indiceInvestigacion) {
+      botonIndice.focus({ preventScroll: true });
+    } else {
+      destino.tabIndex = -1;
+      destino.focus({ preventScroll: true });
+    }
+  });
+}
 let actualizacionPendiente = false;
 
 function actualizarSeccionActiva() {
   actualizacionPendiente = false;
-  const limite = encabezado.getBoundingClientRect().bottom + 25;
+  const bordeEncabezado = encabezado.getBoundingClientRect().bottom;
+  const limite = botonIndice && !indiceAmplio.matches
+    ? Math.max(bordeEncabezado, parseFloat(getComputedStyle(inicioInvestigacion).scrollMarginTop)) + 8
+    : bordeEncabezado + 25;
   const finalDePagina = window.scrollY > 0
     && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
   const activa = finalDePagina
@@ -42,7 +87,8 @@ function actualizarSeccionActiva() {
     }
     if (enlace.hasAttribute('aria-current')) return;
     enlace.setAttribute('aria-current', 'location');
-    if (indiceInvestigacion && indiceInvestigacion.scrollHeight > indiceInvestigacion.clientHeight) {
+    if (textoIndice) textoIndice.textContent = enlace.textContent;
+    if (indiceAmplio.matches && indiceInvestigacion && indiceInvestigacion.scrollHeight > indiceInvestigacion.clientHeight) {
       const item = enlace.getBoundingClientRect();
       const indice = indiceInvestigacion.getBoundingClientRect();
       if (item.top < indice.top) indiceInvestigacion.scrollTop += item.top - indice.top - 6;

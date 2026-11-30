@@ -21,7 +21,10 @@
       <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="navegacion"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg><span>Menú</span></button>
       </div>
       <nav id="navegacion" aria-label="Navegación principal">
-        <a href="index.html">Inicio</a><a href="ciberseguridad.html" aria-current="page">Guía de amenazas</a><a href="ciberseguridad.html#datos-y-seguridad">Datos e IA</a><a href="laboratorio.html">Laboratorio</a><a href="portafolio.html">Portafolio</a>
+        <a href="index.html">Inicio</a>
+        <a href="ciberseguridad.html" aria-current="page">Investigación</a>
+        <a href="laboratorio.html">Laboratorio</a>
+        <a href="portafolio.html">Portafolio</a>
         <a href="portafolio.html#sobre-mi">Integrantes</a>
         <a href="portafolio.html#contacto">Contacto</a>
         <a class="button small" href="portal.html">Portal de estudiantes</a>
@@ -44,7 +47,10 @@
     <div class="wrap research-layout">
       <nav id="indice" class="research-index section-nav" aria-labelledby="indice-titulo">
         <h2 id="indice-titulo">Índice</h2>
-        <ul>
+        <button id="indice-toggle" class="button small" type="button" aria-expanded="false" aria-controls="indice-enlaces" hidden>
+          <span>Índice</span><span id="indice-seccion"></span><span aria-hidden="true">⌄</span>
+        </button>
+        <ul id="indice-enlaces">
           <li><a href="#proyecto">Portada</a></li>
           <li><a href="#indice">Índice</a></li>
           <li><a href="#introduccion">Introducción</a></li>
