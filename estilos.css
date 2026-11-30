@@ -502,3 +502,20 @@ dialog::backdrop { background: #040b16b8; }
   }
   .research-content section, .research-references li { scroll-margin-top: 144px; }
 }
+
+.research-photo { max-width: 760px; scroll-margin-top: 90px; }
+.research-photo > a { display: block; }
+.research-photo img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+}
+.research-photo .photo-credit { display: block; margin-top: 3px; }
+.research-photo figcaption a { color: var(--enlace); text-decoration: underline; text-underline-offset: .18em; }
+.research-annex-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; }
+.research-annex-grid figure { min-width: 0; }
+.research-annex-grid img { border-radius: 10px; }
+@media (max-width: 879px) {
+  .research-photo { scroll-margin-top: 144px; }
+}

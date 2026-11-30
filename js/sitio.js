@@ -76,8 +76,12 @@ function actualizarSeccionActiva() {
     : bordeEncabezado + 25;
   const finalDePagina = window.scrollY > 0
     && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  const destino = finalDePagina && secciones.find(seccion => {
+    const borde = seccion.getBoundingClientRect().top;
+    return '#' + seccion.id === location.hash && borde >= bordeEncabezado && borde < window.innerHeight;
+  });
   const activa = finalDePagina
-    ? secciones.at(-1)
+    ? destino || secciones.at(-1)
     : secciones.findLast(seccion => seccion.getBoundingClientRect().top <= limite) || secciones[0];
 
   enlacesDeSeccion.forEach(enlace => {
@@ -106,6 +110,7 @@ function programarActualizacion() {
 if (secciones.length) {
   window.addEventListener('scroll', programarActualizacion, { passive: true });
   window.addEventListener('resize', programarActualizacion);
+  window.addEventListener('hashchange', programarActualizacion);
   actualizarSeccionActiva();
 }
 

@@ -90,6 +90,13 @@
             </ul></li>
           <li><a href="#fuentes">Referencias</a></li>
           <li><a href="#glosario">Glosario de ciberseguridad</a></li>
+          <li><a href="#anexos">Anexos</a>
+            <ul>
+              <li><a href="#anexo-hardware">Anexo A. Fotografías de hardware</a></li>
+              <li><a href="#anexo-capturas">Anexo B. Capturas del laboratorio</a></li>
+              <li><a href="#anexo-paneles">Anexo C. Paneles de seguridad documentados</a></li>
+            </ul>
+          </li>
         </ul>
       </nav>
       <article class="research-content" aria-label="Investigación">
@@ -103,6 +110,12 @@
           <section id="tema" aria-labelledby="tema-titulo">
             <h3 id="tema-titulo">1.1. Tema</h3>
             <p>Detección inteligente de amenazas digitales mediante el análisis de datos, el monitoreo de eventos y el uso de sistemas de apoyo a la decisión en ciberseguridad.</p>
+            <figure class="research-figure research-photo" id="fig-tema">
+              <a href="img/investigacion/raspberry-pi-5.webp" aria-label="Ampliar: Placa Raspberry Pi 5 con sus conexiones USB y Ethernet">
+                <img src="img/investigacion/raspberry-pi-5.webp" width="975" height="650" loading="lazy" decoding="async" alt="Placa Raspberry Pi 5 con sus conexiones USB y Ethernet">
+              </a>
+              <figcaption>Equipo informático compacto con conexión Ethernet. <span class="photo-credit"><a href="https://github.com/raspberrypi/documentation/blob/97485d9742bcd15765f208d8c01735d74d542650/documentation/asciidoc/computers/raspberry-pi/images/5.jpg">Raspberry Pi</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · redimensionada y convertida a WebP.</span></figcaption>
+            </figure>
           </section>
           <section id="pregunta" aria-labelledby="pregunta-titulo">
             <h3 id="pregunta-titulo">1.2. Pregunta de investigación</h3>
@@ -111,6 +124,12 @@
           <section id="justificacion" aria-labelledby="justificacion-titulo">
             <h3 id="justificacion-titulo">1.3. Justificación</h3>
             <p>El correo electrónico, las plataformas educativas y otros servicios conectados manejan datos personales y académicos. Reconocer señales de riesgo y verificar una alerta antes de actuar reduce la posibilidad de exponer información o interrumpir servicios. Estudiar estos mecanismos ayuda a entender cómo se complementan la tecnología y el criterio de quienes responden al incidente (<a href="#ref-phishing">Cybersecurity and Infrastructure Security Agency [CISA], s. f.</a>; <a href="#ref-csf">Pascoe et al., 2024</a>).</p>
+            <figure class="research-figure research-photo" id="fig-justificacion">
+              <a href="img/investigacion/almacenamiento.webp" aria-label="Ampliar: Tarjeta microSD insertada en una placa de computadora">
+                <img src="img/investigacion/almacenamiento.webp" width="975" height="650" loading="lazy" decoding="async" alt="Tarjeta microSD insertada en una placa de computadora">
+              </a>
+              <figcaption>Una tarjeta de almacenamiento extraíble es un ejemplo de soporte físico que puede contener información que conviene proteger. <span class="photo-credit"><a href="https://github.com/raspberrypi/documentation/blob/97485d9742bcd15765f208d8c01735d74d542650/documentation/asciidoc/accessories/sd-cards/images/sd-hero.jpg">Raspberry Pi</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · redimensionada y convertida a WebP.</span></figcaption>
+            </figure>
           </section>
           <section id="objetivos" aria-labelledby="objetivos-titulo">
             <h3 id="objetivos-titulo">1.4. Objetivo general</h3>
@@ -134,26 +153,62 @@
             <section id="malware-ransomware" aria-labelledby="malware-ransomware-titulo">
               <h4 id="malware-ransomware-titulo">2.1.1. Malware y ransomware</h4>
               <p>El <em>malware</em> es software malicioso que puede dañar sistemas, alterar su funcionamiento o acceder a información sin autorización. El <em>ransomware</em> es una modalidad de malware que puede bloquear el acceso a sistemas o datos y exigir un rescate (<a href="#ref-malware">Souppaya &amp; Scarfone, 2013</a>).</p>
+              <figure class="research-figure research-photo" id="fig-malware-ransomware">
+                <a href="img/investigacion/wazuh-malware.png" aria-label="Ampliar: Panel de Wazuh con un hallazgo de ClamAV en una demostración">
+                  <img src="img/investigacion/wazuh-malware.png" width="1456" height="828" loading="lazy" decoding="async" alt="Panel de Wazuh con un hallazgo de ClamAV en una demostración">
+                </a>
+                <figcaption>Una alerta de ClamAV aparece en el panel de Wazuh. La captura muestra un ejemplo de detección de malware. <span class="photo-credit"><a href="https://github.com/wazuh/wazuh-documentation/blob/5393c20c5b294a69a7e291f30c15ad3663a60306/source/images/compliance/nist-800-171/clamav-malware-finding.png">Wazuh, Inc.</a> · <a href="img/investigacion/GPL-2.txt">GNU GPL v2 o posterior</a>.</span></figcaption>
+              </figure>
             </section>
             <section id="phishing-ingenieria-social" aria-labelledby="phishing-ingenieria-social-titulo">
               <h4 id="phishing-ingenieria-social-titulo">2.1.2. Phishing e ingeniería social</h4>
               <p>La ingeniería social manipula la confianza o la atención de las personas. El <em>phishing</em> utiliza comunicaciones engañosas que aparentan proceder de una fuente legítima para inducir acciones como revelar información o abrir un enlace. La urgencia, las solicitudes inesperadas y las incongruencias en el remitente justifican verificar el mensaje mediante un canal conocido (<a href="#ref-phishing">CISA, s. f.</a>).</p>
+              <figure class="research-figure research-photo" id="fig-phishing-ingenieria-social">
+                <a href="img/investigacion/phishing.webp" aria-label="Ampliar: Mensaje simulado del aula virtual con un remitente que solicita verificar el acceso">
+                  <img src="img/investigacion/phishing.webp" width="960" height="219" loading="lazy" decoding="async" alt="Mensaje simulado del aula virtual con un remitente que solicita verificar el acceso">
+                </a>
+                <figcaption>Caso ficticio de suplantación del aula virtual en el simulador del proyecto. <span class="photo-credit"><a href="laboratorio.html">Captura del laboratorio</a>.</span></figcaption>
+              </figure>
             </section>
             <section id="ciberataques-fuga" aria-labelledby="ciberataques-fuga-titulo">
               <h4 id="ciberataques-fuga-titulo">2.1.3. Ciberataques y fuga de datos</h4>
               <p>Un ciberataque busca comprometer un sistema, una cuenta o un servicio. Una fuga de datos expone información a personas no autorizadas y puede originarse en un ataque, un error humano o una configuración incorrecta. Los registros ayudan a reconstruir lo sucedido y deben interpretarse junto con los permisos y el contexto del incidente (<a href="#ref-logs">Kent &amp; Souppaya, 2006</a>; <a href="#ref-csf">Pascoe et al., 2024</a>).</p>
+              <figure class="research-figure research-photo" id="fig-ciberataques-fuga">
+                <a href="img/investigacion/wazuh-registros.png" aria-label="Ampliar: Vista de eventos con una gráfica temporal y registros en el panel de Wazuh">
+                  <img src="img/investigacion/wazuh-registros.png" width="1430" height="813" loading="lazy" decoding="async" alt="Vista de eventos con una gráfica temporal y registros en el panel de Wazuh">
+                </a>
+                <figcaption>Una vista de eventos permite revisar la hora y los detalles de los registros durante una investigación. <span class="photo-credit"><a href="https://github.com/wazuh/wazuh-documentation/blob/5393c20c5b294a69a7e291f30c15ad3663a60306/source/images/compliance/gdpr/events-discover.png">Wazuh, Inc.</a> · <a href="img/investigacion/GPL-2.txt">GNU GPL v2 o posterior</a>.</span></figcaption>
+              </figure>
             </section>
           </section>
           <section id="datos-y-seguridad" aria-labelledby="datos-y-seguridad-titulo">
             <h3 id="datos-y-seguridad-titulo">2.2. Análisis de datos en la ciberseguridad</h3>
             <p>El análisis reúne y contextualiza registros de distintas fuentes, como servidores, aplicaciones y controles de red. Para correlacionar eventos conviene utilizar marcas de tiempo coherentes, conservar el contexto y limitar el acceso a información sensible (<a href="#ref-logs">Kent &amp; Souppaya, 2006</a>).</p>
+            <figure class="research-figure research-photo" id="fig-datos-y-seguridad">
+              <a href="img/investigacion/wazuh-monitoreo.png" aria-label="Ampliar: Panel de Wazuh con una gráfica de actividad y una tabla de eventos">
+                <img src="img/investigacion/wazuh-monitoreo.png" width="1600" height="1000" loading="lazy" decoding="async" alt="Panel de Wazuh con una gráfica de actividad y una tabla de eventos">
+              </a>
+              <figcaption>Ejemplo documentado de visualización de eventos recopilados en el panel de Wazuh. <span class="photo-credit"><a href="https://github.com/wazuh/wazuh-documentation/blob/5393c20c5b294a69a7e291f30c15ad3663a60306/source/images/cloud-security/aws/security-lake/1-wazuh-dashboard.png">Wazuh, Inc.</a> · <a href="img/investigacion/GPL-2.txt">GNU GPL v2 o posterior</a>.</span></figcaption>
+            </figure>
             <section id="big-data" aria-labelledby="big-data-titulo">
               <h4 id="big-data-titulo">2.2.1. Big Data y monitoreo de redes</h4>
               <p>El concepto de <em>big data</em> se aplica cuando el volumen, la variedad o la velocidad de los datos requieren técnicas de procesamiento escalables. El monitoreo de redes puede reunir eventos de autenticación, flujos de tráfico y alertas de seguridad. Una gestión de registros planificada permite buscar, correlacionar y retener los datos necesarios para investigar incidentes (<a href="#ref-logs">Kent &amp; Souppaya, 2006</a>; <a href="#ref-ids">Scarfone &amp; Mell, 2007</a>).</p>
+              <figure class="research-figure research-photo" id="fig-big-data">
+                <a href="img/investigacion/modulo-red.webp" aria-label="Ampliar: Placa Compute Module 4 IO Board con un puerto Ethernet visible">
+                  <img src="img/investigacion/modulo-red.webp" width="910" height="650" loading="lazy" decoding="async" alt="Placa Compute Module 4 IO Board con un puerto Ethernet visible">
+                </a>
+                <figcaption>Placa con interfaz Ethernet, uno de los componentes físicos de un equipo conectado a una red. <span class="photo-credit"><a href="https://github.com/raspberrypi/documentation/blob/97485d9742bcd15765f208d8c01735d74d542650/documentation/asciidoc/computers/compute-module/images/cm4io.jpg">Raspberry Pi</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · redimensionada y convertida a WebP.</span></figcaption>
+              </figure>
             </section>
             <section id="patrones" aria-labelledby="patrones-titulo">
               <h4 id="patrones-titulo">2.2.2. Detección de patrones y anomalías</h4>
               <p>Un patrón describe una regularidad observada, como el volumen habitual de accesos a determinada hora. Una anomalía es una desviación de la referencia. Un aumento de intentos fallidos puede indicar un problema legítimo del servicio o una actividad sospechosa. La alerta orienta la investigación y requiere contexto (<a href="#ref-ids">Scarfone &amp; Mell, 2007</a>).</p>
+              <figure class="research-figure research-photo" id="fig-patrones">
+                <a href="img/investigacion/registros.webp" aria-label="Ampliar: Tabla del laboratorio con horas y resultados de varios intentos de acceso">
+                  <img src="img/investigacion/registros.webp" width="928" height="139" loading="lazy" decoding="async" alt="Tabla del laboratorio con horas y resultados de varios intentos de acceso">
+                </a>
+                <figcaption>Datos ficticios del simulador: una secuencia de accesos fallidos seguida de un acceso aceptado. <span class="photo-credit"><a href="laboratorio.html">Captura del laboratorio</a>.</span></figcaption>
+              </figure>
               <figure class="research-figure"><img src="img/recursos/patron-eventos.svg" width="640" height="350" loading="lazy" alt="Serie de intentos fallidos con un pico seguido de un descenso"><figcaption>Ejemplo ilustrativo con datos ficticios.</figcaption></figure>
             </section>
           </section>
@@ -163,6 +218,12 @@
             <section id="aprendizaje-automatico" aria-labelledby="aprendizaje-automatico-titulo">
               <h4 id="aprendizaje-automatico-titulo">2.3.1. Inteligencia artificial y aprendizaje automático</h4>
               <p>El aprendizaje automático permite ajustar modelos a partir de datos. Un clasificador supervisado puede aprender de ejemplos etiquetados como legítimos o sospechosos. Una técnica de detección de anomalías puede buscar comportamientos alejados de una referencia. La calidad de los datos, la evaluación en condiciones de uso y el seguimiento del desempeño influyen en la confiabilidad (<a href="#ref-ai">Tabassi, 2023</a>).</p>
+              <figure class="research-figure research-photo" id="fig-aprendizaje-automatico">
+                <a href="img/investigacion/acelerador-ia.webp" aria-label="Ampliar: Acelerador instalado encima de una placa Raspberry Pi">
+                  <img src="img/investigacion/acelerador-ia.webp" width="900" height="602" loading="lazy" decoding="async" alt="Acelerador instalado encima de una placa Raspberry Pi">
+                </a>
+                <figcaption>Ejemplo de hardware para ejecutar modelos de aprendizaje automático localmente. <span class="photo-credit"><a href="https://github.com/raspberrypi/documentation/blob/97485d9742bcd15765f208d8c01735d74d542650/documentation/asciidoc/accessories/ai-kit/images/ai-kit.jpg">Raspberry Pi</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · redimensionada y convertida a WebP.</span></figcaption>
+              </figure>
             </section>
             <section id="herramientas" aria-labelledby="herramientas-titulo">
               <h4 id="herramientas-titulo">2.3.2. Herramientas de detección (antivirus inteligentes, SIEM, IDS/IPS)</h4>
@@ -171,6 +232,12 @@
               <dt>SIEM</dt><dd>Centraliza registros y correlaciona eventos para generar alertas e investigar actividad en distintas fuentes.</dd>
               <dt>IDS/IPS</dt><dd>Un IDS monitoriza la actividad y alerta sobre posibles intrusiones. Un IPS también puede intervenir, por ejemplo, bloqueando tráfico según las reglas configuradas.</dd>
               </dl><p>Estas herramientas cumplen funciones complementarias y su configuración condiciona qué eventos pueden detectar (<a href="#ref-logs">Kent &amp; Souppaya, 2006</a>; <a href="#ref-ids">Scarfone &amp; Mell, 2007</a>; <a href="#ref-malware">Souppaya &amp; Scarfone, 2013</a>).</p>
+              <figure class="research-figure research-photo" id="fig-herramientas">
+                <a href="img/investigacion/wazuh-vulnerabilidades.png" aria-label="Ampliar: Panel con recuentos de vulnerabilidades por nivel de gravedad">
+                  <img src="img/investigacion/wazuh-vulnerabilidades.png" width="1501" height="812" loading="lazy" decoding="async" alt="Panel con recuentos de vulnerabilidades por nivel de gravedad">
+                </a>
+                <figcaption>Panel de vulnerabilidades de Wazuh. Los recuentos pertenecen a la captura documental. <span class="photo-credit"><a href="https://github.com/wazuh/wazuh-documentation/blob/5393c20c5b294a69a7e291f30c15ad3663a60306/source/images/compliance/cmmc/vulnerability-detection-dashboard.png">Wazuh, Inc.</a> · <a href="img/investigacion/GPL-2.txt">GNU GPL v2 o posterior</a>.</span></figcaption>
+              </figure>
             </section>
           </section>
         </section>
@@ -184,6 +251,12 @@
           <section id="deteccion-prevencion" aria-labelledby="deteccion-prevencion-titulo">
             <h3 id="deteccion-prevencion-titulo">3.2. Cómo los sistemas inteligentes detectan y previenen ciberataques</h3>
             <p>Un sistema recoge eventos, extrae características relevantes y aplica reglas o modelos para identificar patrones sospechosos. Las alertas pueden priorizarse por riesgo. Según el contexto y la configuración, una medida preventiva puede incluir poner un archivo en cuarentena, bloquear tráfico o pedir una verificación adicional. La revisión humana permite confirmar incidentes y ajustar los criterios de detección (<a href="#ref-ids">Scarfone &amp; Mell, 2007</a>; <a href="#ref-ai">Tabassi, 2023</a>).</p>
+            <figure class="research-figure research-photo" id="fig-deteccion-prevencion">
+              <a href="img/investigacion/resultado.webp" aria-label="Ampliar: Pantalla del simulador que explica los indicios de un pico de accesos fallidos">
+                <img src="img/investigacion/resultado.webp" width="960" height="424" loading="lazy" decoding="async" alt="Pantalla del simulador que explica los indicios de un pico de accesos fallidos">
+              </a>
+              <figcaption>El simulador explica las señales identificadas y sugiere verificar la actividad. El caso usa datos ficticios. <span class="photo-credit"><a href="laboratorio.html">Captura del laboratorio</a>.</span></figcaption>
+            </figure>
             <ol class="process-flow" aria-label="Proceso de detección y respuesta">
             <li>Recopilar eventos</li><li>Preparar los datos</li><li>Aplicar reglas o modelos</li><li>Revisar la alerta</li><li>Decidir la respuesta</li>
             </ol>
@@ -195,24 +268,17 @@
             <li><strong>Intentos fallidos ficticios.</strong> Un aumento de fallos de acceso genera una alerta. Se compara con el funcionamiento habitual y se revisa si hay mantenimiento o un problema conocido antes de escalar.</li>
             </ul>
             <p><a class="button primary" href="laboratorio.html">Practicar con los ocho casos del laboratorio</a></p>
-            <div class="module-callout">
-            <h4>Hardware para ejecutar IA en el dispositivo</h4>
-            <p>Una computadora compacta puede registrar eventos de red. Un acelerador como el Raspberry Pi AI HAT+ puede ejecutar modelos compatibles localmente. El Raspberry Pi 400 ilustra el formato de un equipo compacto con teclado integrado.</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-            <figure>
-            <img src="img/recursos/raspberry-pi-ai-hat.webp" width="1080" height="720" class="w-full rounded-xl" loading="lazy" alt="Placa verde Raspberry Pi AI HAT+ montada sobre un ordenador Raspberry Pi, con el chip y los conectores visibles">
-            <figcaption class="photo-credit">Foto del AI HAT+ por <a href="https://github.com/raspberrypi/documentation/blob/97485d9742bcd15765f208d8c01735d74d542650/documentation/asciidoc/accessories/ai-hat-plus/images/ai-hat-plus-hero.jpg">Raspberry Pi</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · conversión a WebP</figcaption>
-            </figure>
-            <figure>
-            <img src="img/recursos/raspberry-pi-400.webp" width="750" height="400" class="w-full rounded-xl" alt="Ordenador Raspberry Pi 400 integrado en un teclado blanco y rojo, con los puertos a la vista" loading="lazy">
-            <figcaption class="photo-credit">Foto del Raspberry Pi 400 por <a href="https://github.com/raspberrypi/documentation/blob/97485d9742bcd15765f208d8c01735d74d542650/documentation/asciidoc/computers/keyboard-computers/images/rpi400.jpg">Raspberry Pi</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · recorte y conversión a WebP</figcaption>
-            </figure>
-            </div>
-            </div>
+            <p><a href="#anexo-capturas">Consultar las capturas del laboratorio en el Anexo B</a>.</p>
           </section>
           <section id="proteccion" aria-labelledby="proteccion-titulo">
             <h3 id="proteccion-titulo">3.4. Ventajas y limitaciones</h3>
             <p><strong>Ventajas.</strong> La correlación ayuda a reunir señales dispersas, priorizar alertas y reducir el tiempo de búsqueda manual. Las medidas automatizadas pueden limitar ciertos daños cuando se ajustan al contexto (<a href="#ref-logs">Kent &amp; Souppaya, 2006</a>; <a href="#ref-ids">Scarfone &amp; Mell, 2007</a>).</p>
+            <figure class="research-figure research-photo" id="fig-proteccion">
+              <a href="img/investigacion/autenticacion-wifi.webp" aria-label="Ampliar: Escritorio de Raspberry Pi OS con un cuadro de autenticación de una red inalámbrica">
+                <img src="img/investigacion/autenticacion-wifi.webp" width="1000" height="563" loading="lazy" decoding="async" alt="Escritorio de Raspberry Pi OS con un cuadro de autenticación de una red inalámbrica">
+              </a>
+              <figcaption>Cuadro de autenticación Wi-Fi de Raspberry Pi OS, como ejemplo de un control de acceso a la red. <span class="photo-credit"><a href="https://github.com/raspberrypi/documentation/blob/97485d9742bcd15765f208d8c01735d74d542650/documentation/asciidoc/computers/configuration/images/key.jpg">Raspberry Pi</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · redimensionada y convertida a WebP.</span></figcaption>
+            </figure>
             <p><strong>Limitaciones.</strong> Un falso positivo señala una actividad legítima y un falso negativo deja pasar una amenaza. Los cambios de comportamiento, la cobertura incompleta y los datos poco representativos pueden deteriorar el desempeño. Se necesitan registros de calidad, revisión humana y evaluación continua (<a href="#ref-ai">Tabassi, 2023</a>).</p>
             <h4>Medidas complementarias de protección</h4><div id="tarjetas-proteccion" class="research-cards"></div>
           </section>
@@ -231,6 +297,57 @@
         <section id="glosario" aria-labelledby="glosario-titulo">
           <h2 id="glosario-titulo">Glosario de ciberseguridad</h2>
           <div id="glosario-lista" class="glossary-grid grid-cols-1 md:grid-cols-2"></div>
+        </section>
+        <section id="anexos" aria-labelledby="anexos-titulo">
+          <h2 id="anexos-titulo">Anexos</h2>
+          <section id="anexo-hardware" aria-labelledby="anexo-hardware-titulo">
+            <h3 id="anexo-hardware-titulo">Anexo A. Fotografías de hardware</h3>
+            <p>Una computadora compacta puede registrar eventos de red. Un acelerador como el Raspberry Pi AI HAT+ puede ejecutar modelos compatibles localmente. El Raspberry Pi 400 ilustra el formato de un equipo compacto con teclado integrado.</p>
+            <div class="research-annex-grid">
+              <figure>
+                <img src="img/recursos/raspberry-pi-ai-hat.webp" width="1080" height="720" loading="lazy" alt="Placa verde Raspberry Pi AI HAT+ montada sobre un ordenador Raspberry Pi, con el chip y los conectores visibles">
+                <figcaption class="photo-credit">Foto del AI HAT+ por <a href="https://github.com/raspberrypi/documentation/blob/97485d9742bcd15765f208d8c01735d74d542650/documentation/asciidoc/accessories/ai-hat-plus/images/ai-hat-plus-hero.jpg">Raspberry Pi</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · conversión a WebP</figcaption>
+              </figure>
+              <figure>
+                <img src="img/recursos/raspberry-pi-400.webp" width="750" height="400" alt="Ordenador Raspberry Pi 400 integrado en un teclado blanco y rojo, con los puertos a la vista" loading="lazy">
+                <figcaption class="photo-credit">Foto del Raspberry Pi 400 por <a href="https://github.com/raspberrypi/documentation/blob/97485d9742bcd15765f208d8c01735d74d542650/documentation/asciidoc/computers/keyboard-computers/images/rpi400.jpg">Raspberry Pi</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · recorte y conversión a WebP</figcaption>
+              </figure>
+            </div>
+          </section>
+          <section id="anexo-capturas" aria-labelledby="anexo-capturas-titulo">
+            <h3 id="anexo-capturas-titulo">Anexo B. Capturas del laboratorio</h3>
+            <p>Las imágenes documentan la interfaz del laboratorio. Los mensajes y registros que aparecen en ella son ficticios.</p>
+            <div class="research-annex-grid">
+              <figure class="research-figure research-photo">
+                <a href="img/investigacion/phishing.webp" aria-label="Ampliar: Mensaje simulado del aula virtual con un remitente que solicita verificar el acceso">
+                  <img src="img/investigacion/phishing.webp" width="960" height="219" loading="lazy" decoding="async" alt="Mensaje simulado del aula virtual con un remitente que solicita verificar el acceso">
+                </a>
+                <figcaption>Mensaje de suplantación · <a href="#fig-phishing-ingenieria-social">Ver en la investigación</a></figcaption>
+              </figure>
+              <figure class="research-figure research-photo">
+                <a href="img/investigacion/registros.webp" aria-label="Ampliar: Tabla del laboratorio con horas y resultados de varios intentos de acceso">
+                  <img src="img/investigacion/registros.webp" width="928" height="139" loading="lazy" decoding="async" alt="Tabla del laboratorio con horas y resultados de varios intentos de acceso">
+                </a>
+                <figcaption>Registro de accesos · <a href="#fig-patrones">Ver en la investigación</a></figcaption>
+              </figure>
+              <figure class="research-figure research-photo">
+                <a href="img/investigacion/resultado.webp" aria-label="Ampliar: Pantalla del simulador que explica los indicios de un pico de accesos fallidos">
+                  <img src="img/investigacion/resultado.webp" width="960" height="424" loading="lazy" decoding="async" alt="Pantalla del simulador que explica los indicios de un pico de accesos fallidos">
+                </a>
+                <figcaption>Resultado del análisis · <a href="#fig-deteccion-prevencion">Ver en la investigación</a></figcaption>
+              </figure>
+            </div>
+          </section>
+          <section id="anexo-paneles" aria-labelledby="anexo-paneles-titulo">
+            <h3 id="anexo-paneles-titulo">Anexo C. Paneles de seguridad documentados</h3>
+            <p>Estas capturas se reproducen sin modificaciones desde la documentación de Wazuh. Copyright © 2015 Wazuh, Inc. Se distribuyen bajo la <a href="img/investigacion/GPL-2.txt">GNU GPL v2</a> o cualquier versión posterior.</p>
+            <ul>
+              <li><a href="#fig-malware-ransomware">Hallazgo de malware con ClamAV</a></li>
+              <li><a href="#fig-ciberataques-fuga">Exploración de registros</a></li>
+              <li><a href="#fig-datos-y-seguridad">Monitoreo de eventos</a></li>
+              <li><a href="#fig-herramientas">Panel de vulnerabilidades</a></li>
+            </ul>
+          </section>
         </section>
       </article>
     </div>
