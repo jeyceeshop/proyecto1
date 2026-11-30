@@ -109,7 +109,7 @@
   if ($('#tarjetas-amenazas')) {
     amenazas.forEach(([nombre, descripcion, ejemplo, consecuencia, consejo], indice) => {
       const tarjeta = crear('article', '', 'card skill-card');
-      tarjeta.append(icono(iconos[indice]), crear('h3', nombre), crear('p', descripcion));
+      tarjeta.append(icono(iconos[indice]), crear('h4', nombre), crear('p', descripcion));
       const detalles = crear('dl', '', 'threat-details');
       [['Ejemplo', ejemplo], ['Posible consecuencia', consecuencia], ['Prevención', consejo]].forEach(([titulo, texto]) => {
         detalles.append(crear('dt', titulo), crear('dd', texto));
@@ -119,7 +119,7 @@
     });
     protecciones.forEach(([titulo, texto], indice) => {
       const tarjeta = crear('article', '', 'card skill-card');
-      tarjeta.append(icono(iconos[(indice + 6) % iconos.length]), crear('h3', titulo), crear('p', texto));
+      tarjeta.append(icono(iconos[(indice + 6) % iconos.length]), crear('h4', titulo), crear('p', texto));
       $('#tarjetas-proteccion').append(tarjeta);
     });
     glosario.forEach(([termino, significado]) => {

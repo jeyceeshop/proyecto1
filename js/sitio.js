@@ -23,6 +23,7 @@ document.querySelector('[data-year]').textContent = new Date().getFullYear();
 const enlacesDeSeccion = [...document.querySelectorAll('.section-nav a[href^="#"]')];
 const secciones = enlacesDeSeccion.map(enlace => document.querySelector(enlace.hash));
 const encabezado = document.querySelector('.site-header');
+const indiceInvestigacion = document.querySelector('.research-index');
 let actualizacionPendiente = false;
 
 function actualizarSeccionActiva() {
@@ -35,8 +36,18 @@ function actualizarSeccionActiva() {
     : secciones.findLast(seccion => seccion.getBoundingClientRect().top <= limite) || secciones[0];
 
   enlacesDeSeccion.forEach(enlace => {
-    if (enlace.hash === '#' + activa.id) enlace.setAttribute('aria-current', 'location');
-    else enlace.removeAttribute('aria-current');
+    if (enlace.hash !== '#' + activa.id) {
+      enlace.removeAttribute('aria-current');
+      return;
+    }
+    if (enlace.hasAttribute('aria-current')) return;
+    enlace.setAttribute('aria-current', 'location');
+    if (indiceInvestigacion && indiceInvestigacion.scrollHeight > indiceInvestigacion.clientHeight) {
+      const item = enlace.getBoundingClientRect();
+      const indice = indiceInvestigacion.getBoundingClientRect();
+      if (item.top < indice.top) indiceInvestigacion.scrollTop += item.top - indice.top - 6;
+      else if (item.bottom > indice.bottom) indiceInvestigacion.scrollTop += item.bottom - indice.bottom + 6;
+    }
   });
 }
 

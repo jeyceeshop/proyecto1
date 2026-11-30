@@ -396,3 +396,70 @@ dialog::backdrop { background: #040b16b8; }
 #archivos-seleccionados li { justify-content: space-between; overflow-wrap: anywhere; }
 .evidence-carousel-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 12px; }
 .evidence-carousel-controls .button { margin-top: 0; min-width: 44px; }
+
+/* Investigación y navegación por capítulos. */
+.research-cover {
+  padding-block: clamp(44px, 9vw, 110px);
+  background: linear-gradient(105deg, #071426f5, #071426b8),
+    #071426 url("img/recursos/operaciones.webp") center / cover no-repeat;
+  color: #fff;
+}
+.research-cover h1 {
+  max-width: 19ch;
+  font: 700 clamp(2.35rem, 6vw, 5.5rem) / 1.05 var(--titulares);
+  text-wrap: balance;
+}
+.research-cover .eyebrow, .research-credit a { color: #a8efff; }
+.research-credit { display: grid; gap: 12px 28px; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 690px; margin-top: 28px; }
+.research-credit dt { color: #c6dbe8; font-size: .83rem; }
+.research-credit dd { font-weight: 650; }
+.research-credit a, .research-content p a:not(.button), .research-references a { text-decoration: underline; text-underline-offset: .18em; }
+.research-layout { display: grid; gap: clamp(24px, 5vw, 64px); align-items: start; padding-block: 32px 72px; }
+.research-index {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: var(--franja);
+  scroll-margin-top: 85px;
+}
+.research-index h2 { font-family: var(--titulares); font-size: 1.55rem; margin-bottom: 6px; }
+.research-index ul { list-style: none; margin: 0; padding: 0; }
+.research-index ul ul { margin-left: 9px; padding-left: 6px; border-left: 1px solid var(--borde); }
+.research-index a {
+  display: block;
+  padding: 7px 9px;
+  border-left: 2px solid transparent;
+  border-radius: 4px;
+  color: var(--secundario);
+  font-size: .87rem;
+  line-height: 1.4;
+}
+.research-index a:hover, .research-index a[aria-current] { color: var(--enlace); background: var(--superficie); }
+.research-index a[aria-current] { border-color: var(--acento); font-weight: 700; }
+.research-content { min-width: 0; }
+.research-content > section + section { margin-top: 44px; padding-top: 25px; border-top: 1px solid var(--borde); }
+.research-content section section { margin-top: 24px; }
+.research-content h2, .research-content h3, .research-content h4 { line-height: 1.2; text-wrap: pretty; }
+.research-content h2 { font: 700 clamp(1.8rem, 4vw, 2.9rem) / 1.1 var(--titulares); }
+.research-content h3 { font-size: clamp(1.16rem, 2vw, 1.5rem); }
+.research-content h4 { margin-block: 0; font-size: 1.05rem; }
+.research-content p, .research-content li, .research-content dd { color: var(--secundario); }
+.research-content p { max-width: 76ch; margin-top: 10px; }
+.research-content p a:not(.button), .research-references a { color: var(--enlace); }
+.research-content ul:not(.research-references), .research-content ol:not(.process-flow) { padding-left: 24px; margin-block: 10px 0; }
+.research-content ul:not(.research-references) { list-style: disc; }
+.research-content ol:not(.process-flow) { list-style: decimal; }
+.research-definitions, .research-definitions dt:not(:first-child), .research-figure, #proteccion > h4 { margin-top: 16px; }
+.research-definitions dt { font-weight: 700; }
+.research-figure figcaption { color: var(--secundario); font-size: .85rem; margin-top: 6px; }
+.research-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 14px; margin-top: 16px; }
+.research-references { list-style: none; margin-top: 16px; padding: 0; }
+.research-references li { padding-left: 1.5em; text-indent: -1.5em; margin-bottom: 14px; overflow-wrap: anywhere; scroll-margin-top: 90px; }
+@media (min-width: 880px) {
+  .research-layout { grid-template-columns: minmax(240px, 310px) minmax(0, 1fr); }
+  .research-index { position: sticky; top: 89px; max-height: calc(100dvh - 105px); overflow: auto; scrollbar-width: thin; }
+}
+@media (max-width: 480px) {
+  .research-credit { grid-template-columns: 1fr; }
+}

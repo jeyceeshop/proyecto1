@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portafolio académico de Habilidades Digitales del ITSE Panamá.">
-  <title>Ciberseguridad e inteligencia artificial · ITSE</title>
+  <meta name="description" content="Investigación académica sobre amenazas digitales, análisis de datos y sistemas inteligentes.">
+  <title>Detección inteligente de amenazas digitales · Investigación · ITSE</title>
   <script src="js/tema.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <link rel="stylesheet" href="estilos.css">
@@ -29,126 +29,205 @@
     </div>
   </header>
   <main id="contenido">
-    <section class="section education band" id="proyecto" aria-labelledby="proyecto-titulo">
+    <section class="research-cover band" id="proyecto" aria-labelledby="proyecto-titulo">
       <div class="wrap">
-        <div class="guide-intro"><div><p class="eyebrow">Ciberseguridad aplicada</p>
-        <h1 id="proyecto-titulo">¿Qué es la detección inteligente de amenazas digitales?</h1>
-        <p class="intro">Es el uso de señales, reglas y, en algunos sistemas, inteligencia artificial para reconocer situaciones que podrían poner en riesgo nuestras cuentas, dispositivos o datos.</p></div><img src="img/recursos/operaciones.webp" width="768" height="512" alt="Dos analistas revisan mapas y datos en las pantallas de un centro de operaciones de ciberseguridad"></div>
-        <nav class="education-nav" aria-label="Contenido de ciberseguridad">
-          <a href="#problema">El problema</a><a href="#objetivos">Objetivos</a><a href="#amenazas">Amenazas</a><a href="#datos-y-seguridad">Análisis de datos</a><a href="#inteligencia-artificial">Inteligencia artificial</a><a href="laboratorio.html">Laboratorio</a><a href="#proteccion">Protección</a><a href="#glosario">Glosario</a>
-        </nav>
-        <div class="skill-grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-          <article class="card"><h3>Una amenaza pone algo en riesgo</h3><p>Un mensaje que intenta robar una contraseña o un archivo que altera el equipo pueden comprometer la privacidad, la disponibilidad de los datos o el control de una cuenta.</p></article>
-          <article class="card"><h3>Detectar es reconocer indicios</h3><p>Una dirección extraña, una solicitud inesperada o un inicio de sesión fuera de lo habitual merecen verificación. Cada indicio tiene que interpretarse en su contexto.</p></article>
-          <article class="card"><h3>Detectar temprano permite actuar</h3><p>Podemos evitar abrir un archivo, verificar un mensaje por un canal oficial o alertar al equipo de soporte antes de que el incidente se propague.</p></article>
-        </div>
-
-        <section class="education-block" id="problema" aria-labelledby="problema-titulo">
-          <h2 id="problema-titulo">El problema que buscamos abordar</h2>
-          <p>Usamos correo, redes sociales, servicios en línea y plataformas educativas a diario. En esos mismos espacios circulan fraudes, intentos de robo de información y descargas peligrosas. Un estudiante puede perder acceso al aula virtual, una persona puede sufrir un fraude y una empresa puede ver interrumpida su operación.</p>
-          <p>La educación digital ayuda a reconocer señales y verificar el origen antes de actuar. Los filtros y las alertas tecnológicas facilitan revisar lo urgente. El contexto y el criterio de las personas permiten decidir cómo responder.</p>
+        <p class="eyebrow">Portada · Investigación académica</p>
+        <h1 id="proyecto-titulo">Detección inteligente de amenazas digitales</h1>
+        <dl class="research-credit">
+          <div><dt>Integrantes</dt><dd>Cinco estudiantes del ITSE. <a href="portafolio.html#sobre-mi">Ver equipo</a></dd></div>
+          <div><dt>Grupo</dt><dd>CRA14</dd></div>
+          <div><dt>Fecha de entrega</dt><dd><time datetime="2026-11-30">30 de noviembre de 2026</time></dd></div>
+          <div><dt>Institución</dt><dd>Instituto Técnico Superior Especializado (ITSE)</dd></div>
+        </dl>
+      </div>
+    </section>
+    <div class="wrap research-layout">
+      <nav id="indice" class="research-index section-nav" aria-labelledby="indice-titulo">
+        <h2 id="indice-titulo">Índice</h2>
+        <ul>
+          <li><a href="#proyecto">Portada</a></li>
+          <li><a href="#indice">Índice</a></li>
+          <li><a href="#introduccion">Introducción</a></li>
+          <li><a href="#problema">1. Planteamiento de la investigación</a>
+            <ul>
+              <li><a href="#tema">1.1. Tema</a></li>
+              <li><a href="#pregunta">1.2. Pregunta de investigación</a></li>
+              <li><a href="#justificacion">1.3. Justificación</a></li>
+              <li><a href="#objetivos">1.4. Objetivo general</a></li>
+              <li><a href="#objetivos-especificos">1.5. Objetivos específicos</a></li>
+            </ul></li>
+          <li><a href="#marco-teorico">2. Marco teórico</a>
+            <ul>
+              <li><a href="#concepto-amenazas">2.1. Concepto de amenazas digitales</a>
+                <ul>
+                  <li><a href="#malware-ransomware">2.1.1. Malware y ransomware</a></li>
+                  <li><a href="#phishing-ingenieria-social">2.1.2. Phishing e ingeniería social</a></li>
+                  <li><a href="#ciberataques-fuga">2.1.3. Ciberataques y fuga de datos</a></li>
+                </ul></li>
+              <li><a href="#datos-y-seguridad">2.2. Análisis de datos en la ciberseguridad</a>
+                <ul>
+                  <li><a href="#big-data">2.2.1. Big Data y monitoreo de redes</a></li>
+                  <li><a href="#patrones">2.2.2. Detección de patrones y anomalías</a></li>
+                </ul></li>
+              <li><a href="#inteligencia-artificial">2.3. Sistemas inteligentes</a>
+                <ul>
+                  <li><a href="#aprendizaje-automatico">2.3.1. Inteligencia artificial y aprendizaje automático</a></li>
+                  <li><a href="#herramientas">2.3.2. Herramientas de detección (antivirus inteligentes, SIEM, IDS/IPS)</a></li>
+                </ul></li>
+            </ul></li>
+          <li><a href="#desarrollo">3. Desarrollo</a>
+            <ul>
+              <li><a href="#amenazas">3.1. Principales amenazas digitales identificadas (objetivo específico 1)</a></li>
+              <li><a href="#deteccion-prevencion">3.2. Cómo los sistemas inteligentes detectan y previenen ciberataques</a></li>
+              <li><a href="#casos">3.3. Casos o ejemplos de aplicación</a></li>
+              <li><a href="#proteccion">3.4. Ventajas y limitaciones</a></li>
+            </ul></li>
+          <li><a href="#fuentes">Referencias</a></li>
+          <li><a href="#glosario">Glosario de ciberseguridad</a></li>
+        </ul>
+      </nav>
+      <article class="research-content" aria-label="Investigación">
+        <section id="introduccion" aria-labelledby="introduccion-titulo">
+          <h2 id="introduccion-titulo">Introducción</h2>
+          <p>Las cuentas, los dispositivos y los servicios digitales generan registros que permiten investigar accesos y cambios de actividad. El análisis de esos eventos y de señales como los mensajes sospechosos puede ayudar a detectar incidentes y a priorizar su revisión. El Marco de Ciberseguridad del NIST sitúa la detección junto con la protección, la respuesta y la recuperación dentro de la gestión del riesgo (<a href="#ref-csf">Pascoe et al., 2024</a>).</p>
+          <p>Esta investigación documental explica las amenazas más relevantes para el entorno cotidiano y examina cómo se utilizan reglas, patrones y modelos para reconocerlas. Los ejemplos del laboratorio son ficticios y se usan con fines didácticos.</p>
         </section>
-
-        <section class="education-block editorial-objectives" id="objetivos" aria-labelledby="objetivos-titulo">
-          <img class="editorial-banner" src="img/recursos/servidores.webp" width="768" height="512" alt="" loading="lazy">
-          <h2 id="objetivos-titulo">Objetivos del proyecto</h2>
-          <div class="objectives">
-            <h3>Objetivo general</h3>
-            <p>Desarrollar una plataforma web educativa que permita comprender las principales amenazas digitales y demostrar, mediante ejemplos interactivos, cómo pueden identificarse señales de riesgo utilizando criterios de seguridad digital y conceptos de inteligencia artificial.</p>
-            <h3>Objetivos específicos</h3>
+        <section id="problema" aria-labelledby="problema-titulo">
+          <h2 id="problema-titulo">1. Planteamiento de la investigación</h2>
+          <section id="tema" aria-labelledby="tema-titulo">
+            <h3 id="tema-titulo">1.1. Tema</h3>
+            <p>Detección inteligente de amenazas digitales mediante el análisis de datos, el monitoreo de eventos y el uso de sistemas de apoyo a la decisión en ciberseguridad.</p>
+          </section>
+          <section id="pregunta" aria-labelledby="pregunta-titulo">
+            <h3 id="pregunta-titulo">1.2. Pregunta de investigación</h3>
+            <p>¿Cómo contribuyen el análisis de datos y los sistemas inteligentes a detectar y prevenir amenazas digitales, y qué límites deben considerarse al interpretar sus alertas?</p>
+          </section>
+          <section id="justificacion" aria-labelledby="justificacion-titulo">
+            <h3 id="justificacion-titulo">1.3. Justificación</h3>
+            <p>El correo electrónico, las plataformas educativas y otros servicios conectados manejan datos personales y académicos. Reconocer señales de riesgo y verificar una alerta antes de actuar reduce la posibilidad de exponer información o interrumpir servicios. Estudiar estos mecanismos ayuda a entender cómo se complementan la tecnología y el criterio de quienes responden al incidente (<a href="#ref-phishing">Cybersecurity and Infrastructure Security Agency [CISA], s. f.</a>; <a href="#ref-csf">Pascoe et al., 2024</a>).</p>
+          </section>
+          <section id="objetivos" aria-labelledby="objetivos-titulo">
+            <h3 id="objetivos-titulo">1.4. Objetivo general</h3>
+            <p>Analizar cómo el análisis de datos y los sistemas inteligentes contribuyen a detectar y prevenir amenazas digitales, utilizando ejemplos didácticos para explicar sus posibilidades y límites.</p>
+          </section>
+          <section id="objetivos-especificos" aria-labelledby="objetivos-especificos-titulo">
+            <h3 id="objetivos-especificos-titulo">1.5. Objetivos específicos</h3>
             <ol>
-              <li>Identificar las principales amenazas digitales presentes en Internet.</li>
-              <li>Explicar cómo funcionan el phishing, el malware, el ransomware y otras amenazas.</li>
-              <li>Comprender cómo la inteligencia artificial puede apoyar la detección de riesgos.</li>
-              <li>Promover buenas prácticas de protección de información.</li>
-              <li>Desarrollar una experiencia interactiva para reconocer situaciones sospechosas.</li>
-              <li>Aplicar los conocimientos adquiridos en HTML, Tailwind CSS y JavaScript.</li>
+            <li>Identificar y caracterizar las principales amenazas digitales relevantes para cuentas, dispositivos y datos.</li>
+            <li>Explicar cómo las reglas, el monitoreo y el aprendizaje automático apoyan la detección y la prevención.</li>
+            <li>Ilustrar la interpretación de señales de riesgo mediante ejemplos de aplicación.</li>
+            <li>Examinar las ventajas y las limitaciones de la detección asistida.</li>
             </ol>
-          </div>
+          </section>
         </section>
-
-        <section class="education-block" id="amenazas" aria-labelledby="amenazas-titulo">
-          <h2 id="amenazas-titulo">Conoce las principales amenazas digitales</h2>
-          <div id="tarjetas-amenazas" class="skill-grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"></div>
+        <section id="marco-teorico" aria-labelledby="marco-teorico-titulo">
+          <h2 id="marco-teorico-titulo">2. Marco teórico</h2>
+          <section id="concepto-amenazas" aria-labelledby="concepto-amenazas-titulo">
+            <h3 id="concepto-amenazas-titulo">2.1. Concepto de amenazas digitales</h3>
+            <p>Una amenaza digital es una circunstancia o un evento con potencial de afectar la confidencialidad, la integridad o la disponibilidad de la información o los sistemas. Su impacto depende del activo expuesto y de los controles disponibles (<a href="#ref-csf">Pascoe et al., 2024</a>).</p>
+            <section id="malware-ransomware" aria-labelledby="malware-ransomware-titulo">
+              <h4 id="malware-ransomware-titulo">2.1.1. Malware y ransomware</h4>
+              <p>El <em>malware</em> es software malicioso que puede dañar sistemas, alterar su funcionamiento o acceder a información sin autorización. El <em>ransomware</em> es una modalidad de malware que puede bloquear el acceso a sistemas o datos y exigir un rescate (<a href="#ref-malware">Souppaya &amp; Scarfone, 2013</a>).</p>
+            </section>
+            <section id="phishing-ingenieria-social" aria-labelledby="phishing-ingenieria-social-titulo">
+              <h4 id="phishing-ingenieria-social-titulo">2.1.2. Phishing e ingeniería social</h4>
+              <p>La ingeniería social manipula la confianza o la atención de las personas. El <em>phishing</em> utiliza comunicaciones engañosas que aparentan proceder de una fuente legítima para inducir acciones como revelar información o abrir un enlace. La urgencia, las solicitudes inesperadas y las incongruencias en el remitente justifican verificar el mensaje mediante un canal conocido (<a href="#ref-phishing">CISA, s. f.</a>).</p>
+            </section>
+            <section id="ciberataques-fuga" aria-labelledby="ciberataques-fuga-titulo">
+              <h4 id="ciberataques-fuga-titulo">2.1.3. Ciberataques y fuga de datos</h4>
+              <p>Un ciberataque busca comprometer un sistema, una cuenta o un servicio. Una fuga de datos expone información a personas no autorizadas y puede originarse en un ataque, un error humano o una configuración incorrecta. Los registros ayudan a reconstruir lo sucedido y deben interpretarse junto con los permisos y el contexto del incidente (<a href="#ref-logs">Kent &amp; Souppaya, 2006</a>; <a href="#ref-csf">Pascoe et al., 2024</a>).</p>
+            </section>
+          </section>
+          <section id="datos-y-seguridad" aria-labelledby="datos-y-seguridad-titulo">
+            <h3 id="datos-y-seguridad-titulo">2.2. Análisis de datos en la ciberseguridad</h3>
+            <p>El análisis reúne y contextualiza registros de distintas fuentes, como servidores, aplicaciones y controles de red. Para correlacionar eventos conviene utilizar marcas de tiempo coherentes, conservar el contexto y limitar el acceso a información sensible (<a href="#ref-logs">Kent &amp; Souppaya, 2006</a>).</p>
+            <section id="big-data" aria-labelledby="big-data-titulo">
+              <h4 id="big-data-titulo">2.2.1. Big Data y monitoreo de redes</h4>
+              <p>El concepto de <em>big data</em> se aplica cuando el volumen, la variedad o la velocidad de los datos requieren técnicas de procesamiento escalables. El monitoreo de redes puede reunir eventos de autenticación, flujos de tráfico y alertas de seguridad. Una gestión de registros planificada permite buscar, correlacionar y retener los datos necesarios para investigar incidentes (<a href="#ref-logs">Kent &amp; Souppaya, 2006</a>; <a href="#ref-ids">Scarfone &amp; Mell, 2007</a>).</p>
+            </section>
+            <section id="patrones" aria-labelledby="patrones-titulo">
+              <h4 id="patrones-titulo">2.2.2. Detección de patrones y anomalías</h4>
+              <p>Un patrón describe una regularidad observada, como el volumen habitual de accesos a determinada hora. Una anomalía es una desviación de la referencia. Un aumento de intentos fallidos puede indicar un problema legítimo del servicio o una actividad sospechosa. La alerta orienta la investigación y requiere contexto (<a href="#ref-ids">Scarfone &amp; Mell, 2007</a>).</p>
+              <figure class="research-figure"><img src="img/recursos/patron-eventos.svg" width="640" height="350" loading="lazy" alt="Serie de intentos fallidos con un pico seguido de un descenso"><figcaption>Ejemplo ilustrativo con datos ficticios.</figcaption></figure>
+            </section>
+          </section>
+          <section id="inteligencia-artificial" aria-labelledby="inteligencia-artificial-titulo">
+            <h3 id="inteligencia-artificial-titulo">2.3. Sistemas inteligentes</h3>
+            <p>En esta investigación, se consideran sistemas que analizan señales y apoyan decisiones mediante reglas, modelos o una combinación de ambos enfoques.</p>
+            <section id="aprendizaje-automatico" aria-labelledby="aprendizaje-automatico-titulo">
+              <h4 id="aprendizaje-automatico-titulo">2.3.1. Inteligencia artificial y aprendizaje automático</h4>
+              <p>El aprendizaje automático permite ajustar modelos a partir de datos. Un clasificador supervisado puede aprender de ejemplos etiquetados como legítimos o sospechosos. Una técnica de detección de anomalías puede buscar comportamientos alejados de una referencia. La calidad de los datos, la evaluación en condiciones de uso y el seguimiento del desempeño influyen en la confiabilidad (<a href="#ref-ai">Tabassi, 2023</a>).</p>
+            </section>
+            <section id="herramientas" aria-labelledby="herramientas-titulo">
+              <h4 id="herramientas-titulo">2.3.2. Herramientas de detección (antivirus inteligentes, SIEM, IDS/IPS)</h4>
+              <dl class="research-definitions">
+              <dt>Antivirus inteligentes</dt><dd>Combinan técnicas como firmas, heurísticas y observación del comportamiento para detectar archivos o procesos sospechosos. Algunos productos incorporan modelos de aprendizaje automático.</dd>
+              <dt>SIEM</dt><dd>Centraliza registros y correlaciona eventos para generar alertas e investigar actividad en distintas fuentes.</dd>
+              <dt>IDS/IPS</dt><dd>Un IDS monitoriza la actividad y alerta sobre posibles intrusiones. Un IPS también puede intervenir, por ejemplo, bloqueando tráfico según las reglas configuradas.</dd>
+              </dl><p>Estas herramientas cumplen funciones complementarias y su configuración condiciona qué eventos pueden detectar (<a href="#ref-logs">Kent &amp; Souppaya, 2006</a>; <a href="#ref-ids">Scarfone &amp; Mell, 2007</a>; <a href="#ref-malware">Souppaya &amp; Scarfone, 2013</a>).</p>
+            </section>
+          </section>
         </section>
-
-        <section class="education-block" id="datos-y-seguridad" aria-labelledby="datos-titulo">
-          <h2 id="datos-titulo">De los datos a una alerta de seguridad</h2>
-          <div class="page-intro detection-data grid-cols-1 md:grid-cols-[1.12fr_1fr]">
-            <div>
-              <p>Imagina que el registro de acceso de una plataforma muestra un pico de intentos fallidos. Primero se reúnen y preparan los eventos de varios sistemas. Luego se comparan con el comportamiento habitual. El equipo de seguridad revisa el motivo de la alerta y decide si hace falta intervenir.</p>
-              <p>Un pico puede deberse a una contraseña olvidada o a un fallo del servicio. La alerta indica qué conviene revisar, y el contexto permite decidir si hay un incidente.</p>
-            </div>
-            <figure>
-              <img src="img/recursos/patron-eventos.svg" alt="Serie ilustrativa de intentos fallidos, con un pico inusual seguido de un descenso" width="640" height="350" loading="lazy">
-              <figcaption>Patrón ilustrativo con datos ficticios.</figcaption>
-            </figure>
-          </div>
-          <ol class="process-flow" aria-label="Del registro a la respuesta">
-            <li>Reunir registros de acceso</li>
-            <li>Unificar formatos y quitar duplicados</li>
-            <li>Comparar con el patrón habitual</li>
-            <li>Revisar la alerta y su contexto</li>
-            <li>Decidir si interviene el equipo</li>
-          </ol>
-        </section>
-
-        <section class="education-block" id="inteligencia-artificial" aria-labelledby="ia-titulo">
-          <h2 id="ia-titulo">¿Cómo ayuda la inteligencia artificial a detectar amenazas?</h2>
-          <p>Un sistema puede analizar grandes volúmenes de mensajes y registros, reconocer patrones sospechosos y señalar comportamientos anómalos, como un acceso en un horario inusual. También puede clasificar mensajes potencialmente fraudulentos y ayudar a los equipos de seguridad a priorizar alertas.</p>
-          <ol class="process-flow" aria-label="Proceso de detección asistida">
-            <li>Entrada de información</li><li>Análisis de características</li><li>Identificación de señales de riesgo</li><li>Resultado orientativo</li><li>Recomendación de seguridad</li>
-          </ol>
-          <div class="skill-grid detection-examples grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-            <article class="card"><h3>Señales del mensaje</h3><p>El sistema compara la dirección del remitente y las características del mensaje con reglas o patrones conocidos.</p></article>
-            <article class="card"><h3>Señales del comportamiento</h3><p>Un acceso inesperado o varios intentos fallidos pueden generar una alerta para verificar la actividad de la cuenta.</p></article>
-            <article class="card"><h3>Respuesta humana</h3><p>El equipo revisa las señales, confirma el contexto y decide si conviene reportar, bloquear o cerrar la alerta.</p></article>
-          </div>
-          <p>Un <strong>falso positivo</strong> ocurre cuando se señala una actividad legítima. Un <strong>falso negativo</strong> ocurre cuando una amenaza pasa inadvertida. La IA puede cometer ambos errores y no garantiza detectar todas las amenazas. Las alertas necesitan verificación humana.</p>
-          <div class="module-callout">
-            <h3>Hardware para ejecutar IA en el dispositivo</h3>
+        <section id="desarrollo" aria-labelledby="desarrollo-titulo">
+          <h2 id="desarrollo-titulo">3. Desarrollo</h2>
+          <section id="amenazas" aria-labelledby="amenazas-titulo">
+            <h3 id="amenazas-titulo">3.1. Principales amenazas digitales identificadas (objetivo específico 1)</h3>
+            <p>Según el marco teórico, las amenazas seleccionadas para el contexto del proyecto son el malware y el ransomware, el phishing y otras formas de ingeniería social, los intentos de acceso no autorizado y la exposición de información. Se incluyen por su pertinencia para cuentas, dispositivos y datos de uso cotidiano (<a href="#ref-phishing">CISA, s. f.</a>; <a href="#ref-csf">Pascoe et al., 2024</a>; <a href="#ref-malware">Souppaya &amp; Scarfone, 2013</a>).</p>
+            <div id="tarjetas-amenazas" class="research-cards"></div>
+          </section>
+          <section id="deteccion-prevencion" aria-labelledby="deteccion-prevencion-titulo">
+            <h3 id="deteccion-prevencion-titulo">3.2. Cómo los sistemas inteligentes detectan y previenen ciberataques</h3>
+            <p>Un sistema recoge eventos, extrae características relevantes y aplica reglas o modelos para identificar patrones sospechosos. Las alertas pueden priorizarse por riesgo. Según el contexto y la configuración, una medida preventiva puede incluir poner un archivo en cuarentena, bloquear tráfico o pedir una verificación adicional. La revisión humana permite confirmar incidentes y ajustar los criterios de detección (<a href="#ref-ids">Scarfone &amp; Mell, 2007</a>; <a href="#ref-ai">Tabassi, 2023</a>).</p>
+            <ol class="process-flow" aria-label="Proceso de detección y respuesta">
+            <li>Recopilar eventos</li><li>Preparar los datos</li><li>Aplicar reglas o modelos</li><li>Revisar la alerta</li><li>Decidir la respuesta</li>
+            </ol>
+          </section>
+          <section id="casos" aria-labelledby="casos-titulo">
+            <h3 id="casos-titulo">3.3. Casos o ejemplos de aplicación</h3>
+            <ul>
+            <li><strong>Mensaje de suplantación ficticio.</strong> Un mensaje que aparenta venir del instituto solicita una acción urgente. La dirección inesperada y la solicitud de datos justifican verificar por un canal institucional.</li>
+            <li><strong>Intentos fallidos ficticios.</strong> Un aumento de fallos de acceso genera una alerta. Se compara con el funcionamiento habitual y se revisa si hay mantenimiento o un problema conocido antes de escalar.</li>
+            </ul>
+            <p><a class="button primary" href="laboratorio.html">Practicar con los ocho casos del laboratorio</a></p>
+            <div class="module-callout">
+            <h4>Hardware para ejecutar IA en el dispositivo</h4>
             <p>Una computadora compacta puede registrar eventos de red. Un acelerador como el Raspberry Pi AI HAT+ puede ejecutar modelos compatibles localmente. El Raspberry Pi 400 ilustra el formato de un equipo compacto con teclado integrado.</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-              <figure>
-                <img src="img/recursos/raspberry-pi-ai-hat.webp" width="1080" height="720" class="w-full rounded-xl" loading="lazy" alt="Placa verde Raspberry Pi AI HAT+ montada sobre un ordenador Raspberry Pi, con el chip y los conectores visibles">
-                <figcaption class="photo-credit">Foto del AI HAT+ por <a href="https://github.com/raspberrypi/documentation/blob/97485d9742bcd15765f208d8c01735d74d542650/documentation/asciidoc/accessories/ai-hat-plus/images/ai-hat-plus-hero.jpg">Raspberry Pi</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · conversión a WebP</figcaption>
-              </figure>
-              <figure>
-                <img src="img/recursos/raspberry-pi-400.webp" width="750" height="400" class="w-full rounded-xl" alt="Ordenador Raspberry Pi 400 integrado en un teclado blanco y rojo, con los puertos a la vista" loading="lazy">
-                <figcaption class="photo-credit">Foto del Raspberry Pi 400 por <a href="https://github.com/raspberrypi/documentation/blob/97485d9742bcd15765f208d8c01735d74d542650/documentation/asciidoc/computers/keyboard-computers/images/rpi400.jpg">Raspberry Pi</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · recorte y conversión a WebP</figcaption>
-              </figure>
+            <figure>
+            <img src="img/recursos/raspberry-pi-ai-hat.webp" width="1080" height="720" class="w-full rounded-xl" loading="lazy" alt="Placa verde Raspberry Pi AI HAT+ montada sobre un ordenador Raspberry Pi, con el chip y los conectores visibles">
+            <figcaption class="photo-credit">Foto del AI HAT+ por <a href="https://github.com/raspberrypi/documentation/blob/97485d9742bcd15765f208d8c01735d74d542650/documentation/asciidoc/accessories/ai-hat-plus/images/ai-hat-plus-hero.jpg">Raspberry Pi</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · conversión a WebP</figcaption>
+            </figure>
+            <figure>
+            <img src="img/recursos/raspberry-pi-400.webp" width="750" height="400" class="w-full rounded-xl" alt="Ordenador Raspberry Pi 400 integrado en un teclado blanco y rojo, con los puertos a la vista" loading="lazy">
+            <figcaption class="photo-credit">Foto del Raspberry Pi 400 por <a href="https://github.com/raspberrypi/documentation/blob/97485d9742bcd15765f208d8c01735d74d542650/documentation/asciidoc/computers/keyboard-computers/images/rpi400.jpg">Raspberry Pi</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · recorte y conversión a WebP</figcaption>
+            </figure>
             </div>
-          </div>
+            </div>
+          </section>
+          <section id="proteccion" aria-labelledby="proteccion-titulo">
+            <h3 id="proteccion-titulo">3.4. Ventajas y limitaciones</h3>
+            <p><strong>Ventajas.</strong> La correlación ayuda a reunir señales dispersas, priorizar alertas y reducir el tiempo de búsqueda manual. Las medidas automatizadas pueden limitar ciertos daños cuando se ajustan al contexto (<a href="#ref-logs">Kent &amp; Souppaya, 2006</a>; <a href="#ref-ids">Scarfone &amp; Mell, 2007</a>).</p>
+            <p><strong>Limitaciones.</strong> Un falso positivo señala una actividad legítima y un falso negativo deja pasar una amenaza. Los cambios de comportamiento, la cobertura incompleta y los datos poco representativos pueden deteriorar el desempeño. Se necesitan registros de calidad, revisión humana y evaluación continua (<a href="#ref-ai">Tabassi, 2023</a>).</p>
+            <h4>Medidas complementarias de protección</h4><div id="tarjetas-proteccion" class="research-cards"></div>
+          </section>
         </section>
-
-        <aside class="card module-callout">
-          <h3>Pon a prueba lo aprendido</h3>
-          <p>Revisa ocho casos ficticios e identifica las señales de riesgo.</p>
-          <a class="button primary" href="laboratorio.html">Ir al laboratorio</a>
-        </aside>
-
-        <section class="education-block" id="proteccion" aria-labelledby="proteccion-titulo">
-          <h2 id="proteccion-titulo">Protege tu información</h2>
-          <div id="tarjetas-proteccion" class="skill-grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"></div>
+        <section id="fuentes" aria-labelledby="fuentes-titulo">
+          <h2 id="fuentes-titulo">Referencias</h2>
+          <ul class="research-references">
+          <li id="ref-phishing">Cybersecurity and Infrastructure Security Agency. (s. f.). <cite>Recognize and report phishing</cite>. <a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing">https://www.cisa.gov/secure-our-world/recognize-and-report-phishing</a></li>
+          <li id="ref-logs">Kent, K., &amp; Souppaya, M. (2006). <cite>Guide to computer security log management</cite> (NIST Special Publication 800-92). National Institute of Standards and Technology. <a href="https://doi.org/10.6028/NIST.SP.800-92">https://doi.org/10.6028/NIST.SP.800-92</a></li>
+          <li id="ref-csf">Pascoe, C., Quinn, S., &amp; Scarfone, K. (2024). <cite>The NIST Cybersecurity Framework (CSF) 2.0</cite> (NIST CSWP 29). National Institute of Standards and Technology. <a href="https://doi.org/10.6028/NIST.CSWP.29">https://doi.org/10.6028/NIST.CSWP.29</a></li>
+          <li id="ref-ids">Scarfone, K., &amp; Mell, P. (2007). <cite>Guide to intrusion detection and prevention systems (IDPS)</cite> (NIST Special Publication 800-94). National Institute of Standards and Technology. <a href="https://doi.org/10.6028/NIST.SP.800-94">https://doi.org/10.6028/NIST.SP.800-94</a></li>
+          <li id="ref-malware">Souppaya, M., &amp; Scarfone, K. (2013). <cite>Guide to malware incident prevention and handling for desktops and laptops</cite> (NIST Special Publication 800-83 Rev. 1). National Institute of Standards and Technology. <a href="https://doi.org/10.6028/NIST.SP.800-83r1">https://doi.org/10.6028/NIST.SP.800-83r1</a></li>
+          <li id="ref-ai">Tabassi, E. (2023). <cite>Artificial intelligence risk management framework (AI RMF 1.0)</cite> (NIST AI 100-1). National Institute of Standards and Technology. <a href="https://doi.org/10.6028/NIST.AI.100-1">https://doi.org/10.6028/NIST.AI.100-1</a></li>
+          </ul>
         </section>
-
-        <section class="education-block" id="glosario" aria-labelledby="glosario-titulo">
+        <section id="glosario" aria-labelledby="glosario-titulo">
           <h2 id="glosario-titulo">Glosario de ciberseguridad</h2>
           <div id="glosario-lista" class="glossary-grid grid-cols-1 md:grid-cols-2"></div>
         </section>
-
-        <section class="education-block" id="fuentes" aria-labelledby="fuentes-titulo">
-          <h2 id="fuentes-titulo">Fuentes y referencias</h2>
-          <p>Recursos institucionales para profundizar. La comprobación de los enlaces desde el entorno de desarrollo está pendiente.</p>
-          <ul class="source-list">
-            <li><a href="https://www.nist.gov/cyberframework">NIST · Cybersecurity Framework</a></li>
-            <li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST · AI Risk Management Framework</a></li>
-            <li><a href="https://www.cisa.gov/secure-our-world">CISA · Secure Our World</a></li>
-            <li><a href="https://www.incibe.es/ciudadania">INCIBE · Ciberseguridad para la ciudadanía</a></li>
-          </ul>
-        </section>
-      </div>
-    </section>
+      </article>
+    </div>
   </main>
   <footer class="wrap footer"><p>© <span data-year></span> Detección Inteligente de Amenazas Digitales · ITSE · HDI2000</p><p>Hecho con HTML, Tailwind CSS y JavaScript, con apoyo de IA.</p><a href="#contenido">Volver arriba</a></footer>
 </body>
