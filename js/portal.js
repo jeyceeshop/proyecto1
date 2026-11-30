@@ -12,10 +12,12 @@ const materiaAnterior = 'habilidades-digitales';
 const unidades = ['I', 'II', 'III', 'IV', 'V'];
 const originales = 'evidencias-originales';
 const publicaciones = 'evidencias-publicadas';
-const limite = 10 * 1024 * 1024;
+const maxArchivos = 10;
+const limite = 100_000_000;
 const editor = $('#editor');
 const revision = $('#revision');
 const formulario = $('#form-evidencia');
+const selectorArchivos = formulario.elements.archivo;
 const acceso = $('#login');
 const formRevision = $('#form-revision');
 const filtroEstudiante = $('#filtro-estudiante');
@@ -26,6 +28,7 @@ let perfil;
 let evidencias = [];
 let integrantes = [];
 let editando;
+let archivosSeleccionados = [];
 let revisando;
 let decision;
 let operacionEnCurso = false;
@@ -58,6 +61,7 @@ function boton(texto, accion) {
 async function ejecutar(trabajo, selector = '#portal-status') {
   if (operacionEnCurso) return;
   operacionEnCurso = true;
+  selectorArchivos.disabled = true;
   informar('Procesando…', selector);
   try {
     await trabajo();
@@ -65,6 +69,7 @@ async function ejecutar(trabajo, selector = '#portal-status') {
     informar(error.message || 'Ocurrió un error inesperado.', selector, true);
   } finally {
     operacionEnCurso = false;
+    selectorArchivos.disabled = false;
   }
 }
 
@@ -111,6 +116,14 @@ function mostrarRevision() {
   $('#equipo-evidencias').replaceChildren(...tarjetas(visibles, true));
 }
 
+function adjuntos(item) {
+  return [{ name: item.file_name, type: item.file_type }, ...(item.extra_files ?? [])]
+    .map((archivo, indice) => {
+      const sufijo = indice ? `-${indice}` : '';
+      return { ...archivo, original: item.file_path + sufijo, publicado: item.id + sufijo };
+    });
+}
+
 function tarjetas(items, coordinacion = false) {
   if (!items.length) return [nodo('p', 'No hay evidencias para mostrar.', 'portal-status')];
   return items.map(item => {
@@ -118,20 +131,21 @@ function tarjetas(items, coordinacion = false) {
     const autor = integrantes.find(persona => persona.id === item.student_id)?.full_name || 'Integrante';
     const fecha = new Intl.DateTimeFormat('es-PA', { dateStyle: 'medium' }).format(new Date(item.created_at));
     const acciones = nodo('div', '', 'panel-actions');
-    const archivo = nodo('a', 'Ver archivo', 'button small');
-    // La URL se crea bajo demanda y expira después de revisar el original.
-    archivo.href = '#portal-status';
-    archivo.addEventListener('click', evento => {
-      evento.preventDefault();
-      ejecutar(async () => {
-        const { signedUrl } = valor(await cliente.storage.from(originales).createSignedUrl(item.file_path, 90));
-        informar('Abriendo el archivo en esta pestaña.');
-        window.location.assign(signedUrl);
+    for (const adjunto of adjuntos(item)) {
+      const archivo = nodo('a', adjunto.name, 'button small');
+      archivo.href = '#portal-status';
+      archivo.addEventListener('click', evento => {
+        evento.preventDefault();
+        ejecutar(async () => {
+          const { signedUrl } = valor(await cliente.storage.from(originales).createSignedUrl(adjunto.original, 90));
+          informar('Abriendo el archivo en esta pestaña.');
+          window.location.assign(signedUrl);
+        });
       });
-    });
-    acciones.append(archivo);
+      acciones.append(archivo);
+    }
     tarjeta.append(nodo('h4', item.title), nodo('p', `${materias[item.subject ?? materiaAnterior]} · Unidad ${item.unit} · ${autor} · ${fecha}`),
-      nodo('p', `${estados[item.status]} · ${item.file_name}`, `badge-${item.status}`),
+      nodo('p', estados[item.status], `badge-${item.status}`),
       nodo('p', item.description), nodo('p', `Lo que aprendí: ${item.learning}`));
     if (item.rejection_reason) tarjeta.append(nodo('p', `Motivo: ${item.rejection_reason}`));
     if (!coordinacion && item.status !== 'approved') acciones.append(boton('Editar', () => abrirEditor(item)));
@@ -154,7 +168,8 @@ function abrirEditor(item) {
   informar('', '#editor-estado');
   $('#editor-titulo').textContent = item ? 'Editar evidencia' : 'Nueva evidencia';
   $('#campo-archivo').hidden = Boolean(item);
-  formulario.elements.archivo.required = !item;
+  archivosSeleccionados = [];
+  mostrarArchivos();
   if (item) {
     formulario.elements.titulo.value = item.title;
     formulario.elements.materia.value = item.subject ?? materiaAnterior;
@@ -166,7 +181,7 @@ function abrirEditor(item) {
 }
 
 async function verificarArchivo(archivo) {
-  if (!archivo?.size || archivo.size > limite) throw new Error('El archivo debe ocupar entre 1 byte y 10 MB.');
+  if (!archivo.size || archivo.name.length > 255) throw new Error(`Revisa el tamaño o nombre de «${archivo.name}».`);
   const bytes = new Uint8Array(await archivo.slice(0, 12).arrayBuffer());
   const cabecera = new TextDecoder('latin1').decode(bytes);
   const formato = {
@@ -178,6 +193,37 @@ async function verificarArchivo(archivo) {
   if (!Object.hasOwn(formato, archivo.type) || !formato[archivo.type]) {
     throw new Error('Selecciona un PDF, JPEG, PNG o WEBP válido.');
   }
+}
+
+function mostrarArchivos() {
+  const total = archivosSeleccionados.reduce((suma, archivo) => suma + archivo.size, 0);
+  const mb = new Intl.NumberFormat('es-PA', { maximumFractionDigits: 2 }).format(total / 1_000_000);
+  $('#resumen-archivos').textContent = `${archivosSeleccionados.length} de ${maxArchivos} archivos · ${mb} MB de 100 MB`;
+  $('#archivos-seleccionados').replaceChildren(...archivosSeleccionados.map((archivo, indice) => {
+    const fila = nodo('li', '', 'panel-actions');
+    const quitar = boton('Quitar', () => {
+      if (operacionEnCurso) return;
+      archivosSeleccionados.splice(indice, 1);
+      mostrarArchivos();
+      selectorArchivos.focus();
+    });
+    quitar.setAttribute('aria-label', `Quitar ${archivo.name}`);
+    fila.append(nodo('span', archivo.name), quitar);
+    return fila;
+  }));
+}
+
+async function agregarArchivos() {
+  const nuevos = [...selectorArchivos.files];
+  selectorArchivos.value = '';
+  const seleccion = [...archivosSeleccionados, ...nuevos];
+  if (seleccion.length > maxArchivos || seleccion.reduce((suma, archivo) => suma + archivo.size, 0) > limite) {
+    throw new Error('El envío admite hasta 10 archivos y 100 MB en total.');
+  }
+  for (const archivo of nuevos) await verificarArchivo(archivo);
+  archivosSeleccionados = seleccion;
+  mostrarArchivos();
+  informar('', '#editor-estado');
 }
 
 async function guardar() {
@@ -200,22 +246,29 @@ async function guardar() {
   if (editando) {
     valor(await cliente.rpc('edit_evidence', parametros));
   } else {
-    const archivo = datos.get('archivo');
-    await verificarArchivo(archivo);
+    if (!archivosSeleccionados.length) throw new Error('Agrega al menos un archivo.');
     const usuario = valor(await cliente.auth.getUser()).user;
     if (usuario?.id !== perfil.id) throw new Error('Vuelve a iniciar sesión.');
-    const ruta = `${usuario.id}/${parametros.evidence_id}`;
-    valor(await cliente.storage.from(originales).upload(ruta, archivo, { contentType: archivo.type }));
-    const guardado = await cliente.rpc('submit_evidence', {
-      ...parametros, original_name: archivo.name, mime_type: archivo.type,
-    });
-    if (guardado.error) {
+    const bucket = cliente.storage.from(originales);
+    const rutas = [];
+    try {
+      for (const [indice, archivo] of archivosSeleccionados.entries()) {
+        const sufijo = indice ? `-${indice}` : '';
+        const ruta = `${usuario.id}/${parametros.evidence_id}${sufijo}`;
+        rutas.push(ruta);
+        valor(await bucket.upload(ruta, archivo, { contentType: archivo.type }));
+      }
+      valor(await cliente.rpc('submit_evidence_batch', {
+        ...parametros,
+        evidence_files: archivosSeleccionados.map(archivo => ({ name: archivo.name, type: archivo.type })),
+      }));
+    } catch (error) {
       const consulta = await cliente.from('evidences').select('id').eq('id', parametros.evidence_id).maybeSingle();
+      if (consulta.error) throw new Error('No se pudo confirmar el guardado. Actualiza la lista antes de volver a cargar los archivos.');
       if (!consulta.data) {
-        if (consulta.error) throw new Error('No se pudo confirmar el guardado. Actualiza la lista antes de volver a cargar el archivo.');
-        const limpieza = await cliente.storage.from(originales).remove([ruta]);
-        if (limpieza.error) throw new Error(`Falló el registro y no se pudo limpiar la carga de ${ruta}.`);
-        throw guardado.error;
+        const limpieza = await bucket.remove(rutas);
+        if (limpieza.error) throw new Error(`Falló el registro y no se pudo limpiar la carga ${parametros.evidence_id}.`);
+        throw error;
       }
     }
   }
@@ -235,10 +288,10 @@ async function actualizarTrasCambio(mensaje) {
 function eliminar(item) {
   if (!window.confirm(`¿Eliminar «${item.title}»?`)) return;
   ejecutar(async () => {
-    const ruta = valor(await cliente.rpc('delete_pending_evidence', { evidence_id: item.id }));
-    const limpieza = await cliente.storage.from(originales).remove([ruta]);
+    valor(await cliente.rpc('delete_pending_evidence', { evidence_id: item.id }));
+    const limpieza = await cliente.storage.from(originales).remove(adjuntos(item).map(archivo => archivo.original));
     await actualizarTrasCambio(limpieza.error
-      ? `Se retiró la evidencia. Queda por limpiar el archivo privado ${ruta}.` : 'Evidencia eliminada.');
+      ? 'Se retiró la evidencia. Queda pendiente limpiar sus archivos privados.' : 'Evidencia eliminada.');
   });
 }
 
@@ -263,12 +316,12 @@ async function decidir() {
   const motivo = formRevision.elements.motivo.value.trim();
   if (!aprobar && !motivo) throw new Error('Escribe el motivo de la decisión.');
   const bucket = cliente.storage.from(publicaciones);
-  if (aprobar) {
+  for (const adjunto of aprobar ? adjuntos(item) : []) {
     // Si un intento anterior dejó una copia privada, se puede reutilizar.
-    const copia = await bucket.info(item.id);
+    const copia = await bucket.info(adjunto.publicado);
     if (copia.error) {
-      const archivo = valor(await cliente.storage.from(originales).download(item.file_path));
-      valor(await bucket.upload(item.id, archivo, { contentType: item.file_type }));
+      const archivo = valor(await cliente.storage.from(originales).download(adjunto.original));
+      valor(await bucket.upload(adjunto.publicado, archivo, { contentType: adjunto.type }));
     }
   }
   valor(await cliente.rpc('review_evidence', {
@@ -319,6 +372,7 @@ document.querySelectorAll('[data-close]').forEach(control => control.addEventLis
 [editor, revision].forEach(dialogo => dialogo.addEventListener('cancel', evento => {
   if (operacionEnCurso) evento.preventDefault();
 }));
+selectorArchivos.addEventListener('change', () => ejecutar(agregarArchivos, '#editor-estado'));
 $('#nueva').addEventListener('click', () => abrirEditor(null));
 formulario.addEventListener('submit', evento => {
   evento.preventDefault();

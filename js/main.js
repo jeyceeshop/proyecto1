@@ -119,26 +119,59 @@ function mostrarEvidencias(unidad) {
 
   visibles.forEach(evidencia => {
     const tarjeta = elemento('article', '', 'card evidence-card');
-    const previa = evidencia.vistaPrevia
-      ? elemento('img', '', 'evidence-preview')
-      : elemento('div', 'Documento académico', 'evidence-preview');
-    if (evidencia.vistaPrevia) {
-      previa.src = evidencia.vistaPrevia;
-      previa.alt = evidencia.textoVistaPrevia || `Vista previa de ${evidencia.titulo}`;
-      previa.loading = 'lazy';
+    const archivos = evidencia.archivos ?? [evidencia];
+    let indice = 0;
+    const vista = elemento('div', '', 'evidence-media');
+    const abrir = enlace('Ver evidencia', archivos[0].archivo, 'button');
+    const posicion = elemento('span', '');
+    posicion.setAttribute('aria-live', 'polite');
+
+    function mostrarArchivo() {
+      const archivo = archivos[indice];
+      const previa = archivo.vistaPrevia
+        ? elemento('img', '', 'evidence-preview')
+        : elemento('div', archivo.nombre || 'Documento académico', 'evidence-preview');
+      if (archivo.vistaPrevia) {
+        previa.src = archivo.vistaPrevia;
+        previa.alt = archivo.textoVistaPrevia || `Vista previa de ${evidencia.titulo}, archivo ${indice + 1}`;
+        previa.loading = 'lazy';
+      }
+      vista.replaceChildren(previa);
+      abrir.href = archivo.archivo;
+      posicion.textContent = `${indice + 1} de ${archivos.length}`;
     }
-    const abrir = enlace('Ver evidencia', evidencia.archivo, 'button');
-    if (evidencia.renovar) abrir.addEventListener('click', async evento => {
+
+    mostrarArchivo();
+    abrir.addEventListener('click', async evento => {
+      const renovar = archivos[indice].renovar;
+      if (!renovar) return;
       evento.preventDefault();
       try {
-        const { data, error } = await evidencia.renovar();
+        const { data, error } = await renovar();
         if (error) throw error;
         location.assign(data.signedUrl);
       } catch {
         document.querySelector('#aviso-galeria').hidden = false;
       }
     });
-    tarjeta.append(previa, elemento('h3', evidencia.titulo),
+
+    tarjeta.append(vista);
+    if (archivos.length > 1) {
+      const controles = elemento('div', '', 'evidence-carousel-controls');
+      for (const [paso, texto, etiqueta] of [[-1, '‹', 'Archivo anterior'], [1, '›', 'Archivo siguiente']]) {
+        const boton = elemento('button', texto, 'button small');
+        boton.type = 'button';
+        boton.setAttribute('aria-label', etiqueta);
+        boton.addEventListener('click', () => {
+          indice = (indice + paso + archivos.length) % archivos.length;
+          mostrarArchivo();
+        });
+        controles.append(boton);
+      }
+      controles.insertBefore(posicion, controles.lastChild);
+      tarjeta.append(controles);
+    }
+    tarjeta.append(elemento('h3', evidencia.titulo),
       elemento('p', `Unidad ${evidencia.unidad} — ${unidades[evidencia.unidad]} · ${evidencia.estudiante}`),
       elemento('p', evidencia.descripcion), elemento('p', `Lo que aprendí: ${evidencia.aprendizaje}`),
       abrir);
@@ -174,17 +207,27 @@ async function cargarPublicaciones() {
     if (error) throw error;
     const bucket = cliente.storage.from('evidencias-publicadas');
     const items = await Promise.all(data.map(async item => {
-      const { data: archivo, error: errorArchivo } = await bucket.createSignedUrl(item.file_path, 90);
-      if (errorArchivo) return null;
+      const adjuntos = [{ type: item.file_type }, ...(item.extra_files ?? [])];
+      const archivos = await Promise.all(adjuntos.map(async (adjunto, indice) => {
+        const ruta = indice ? `${item.file_path}-${indice}` : item.file_path;
+        const renovar = () => bucket.createSignedUrl(ruta, 90);
+        const { data: archivo, error: errorArchivo } = await renovar();
+        if (errorArchivo) return null;
+        return {
+          archivo: archivo.signedUrl,
+          nombre: adjunto.name,
+          vistaPrevia: adjunto.type.startsWith('image/') ? archivo.signedUrl : '',
+          renovar,
+        };
+      }));
+      if (archivos.some(archivo => !archivo)) return null;
       return {
         titulo: item.title,
         unidad: item.unit,
         estudiante: item.full_name,
         descripcion: item.description,
         aprendizaje: item.learning,
-        archivo: archivo.signedUrl,
-        vistaPrevia: item.file_type.startsWith('image/') ? archivo.signedUrl : '',
-        renovar: () => bucket.createSignedUrl(item.file_path, 90),
+        archivos,
       };
     }));
     publicacionesRemotas = items.filter(Boolean);

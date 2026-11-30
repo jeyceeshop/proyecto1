@@ -44,7 +44,7 @@ El portafolio público funciona con el listado local mientras falte la configura
 
 Los archivos originales están en un bucket privado, con lectura para el dueño y coordinación. La galería utiliza un segundo bucket privado que permite acceso a las copias aprobadas mediante enlaces firmados de 90 segundos. Retirar una publicación detiene la emisión de enlaces nuevos. Los emitidos anteriormente funcionan hasta su vencimiento. La copia retirada permanece privada y puede conservarse o limpiarse desde la administración.
 
-El portal admite PDF, JPEG, PNG y WEBP de hasta 10 MB. El navegador comprueba la firma inicial del archivo. Storage limita el MIME declarado y el tamaño. Revisar el contenido antes de publicar sigue siendo responsabilidad de coordinación.
+Ejecuta `supabase/evidence-attachments.sql` después de `supabase/evidence-subject.sql` antes de actualizar el portal. Cada evidencia admite de 1 a 10 archivos PDF, JPEG, PNG o WEBP, con un máximo de 100 MB en total. El límite global de Supabase Storage también se aplica a cada archivo. El navegador comprueba las firmas iniciales y la base valida el tamaño total al guardar. Las evidencias publicadas con varios archivos se recorren como un carrusel. Revisar el contenido antes de publicar sigue siendo responsabilidad de coordinación.
 
 ## GitHub y Vercel
 

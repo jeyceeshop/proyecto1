@@ -58,9 +58,13 @@
         <label>Unidad <select name="unidad" required><option value="">Seleccionar</option></select></label>
         <label>Descripción del trabajo <textarea name="descripcion" maxlength="2000" rows="3" required></textarea></label>
         <label>Qué aprendí <textarea name="aprendizaje" maxlength="2000" rows="3" required></textarea></label>
-        <label id="campo-archivo">Archivo (PDF, JPEG, PNG, WEBP; hasta 10 MB)
-          <input name="archivo" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp" required>
-        </label>
+        <div id="campo-archivo">
+          <label>Archivos (PDF, JPEG, PNG, WEBP; hasta 10 archivos y 100 MB en total)
+            <input name="archivo" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp" multiple>
+          </label>
+          <p id="resumen-archivos" role="status"></p>
+          <ul id="archivos-seleccionados"></ul>
+        </div>
         <p id="editor-estado" role="status"></p>
         <div class="panel-actions"><button class="button primary" type="submit">Guardar evidencia</button><button class="button" type="button" data-close="editor">Cancelar</button></div>
       </form>
@@ -68,7 +72,7 @@
     <dialog class="card portal-form" id="revision">
       <form id="form-revision">
         <h2 id="revision-titulo">Revisar evidencia</h2>
-        <label id="campo-confirmacion"><input type="checkbox" name="confirmacion"> Revisé el archivo y sus textos. No contienen cédulas, teléfonos, direcciones ni datos de terceros que no deban publicarse.</label>
+        <label id="campo-confirmacion"><input type="checkbox" name="confirmacion"> Revisé todos los archivos y sus textos. No contienen cédulas, teléfonos, direcciones ni datos de terceros que no deban publicarse.</label>
         <label id="campo-motivo">Motivo <textarea name="motivo" maxlength="1000" rows="3"></textarea></label>
         <p id="revision-estado" role="status"></p>
         <div class="panel-actions"><button class="button primary" type="submit">Confirmar decisión</button><button class="button" type="button" data-close="revision">Cancelar</button></div>

@@ -391,3 +391,8 @@ dialog::backdrop { background: #040b16b8; }
   gap: 12px;
   margin-top: 20px;
 }
+
+#archivos-seleccionados { padding: 0; list-style: none; }
+#archivos-seleccionados li { justify-content: space-between; overflow-wrap: anywhere; }
+.evidence-carousel-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 12px; }
+.evidence-carousel-controls .button { margin-top: 0; min-width: 44px; }
