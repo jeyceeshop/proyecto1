@@ -77,6 +77,18 @@ function mostrarEquipo() {
     aporte.append(textoAporte);
     detalles.append(aporte);
     tarjeta.append(foto, elemento('h3', nombre), elemento('p', traducir(persona.carrera)), detalles);
+    const acciones = elemento('div', '', 'panel-actions');
+    const portafolio = new URL('portafolio.html#evidencias', location.href);
+    portafolio.searchParams.set('integrante', persona.id);
+    portafolio.searchParams.set('lang', idioma);
+    const subir = new URL('portal.html', location.href);
+    subir.searchParams.set('subir', '1');
+    subir.searchParams.set('lang', idioma);
+    acciones.append(
+      enlace(traducir('Ver portafolio individual'), portafolio.href, 'button small'),
+      enlace(traducir('Subir mis evidencias'), subir.href, 'button small'),
+    );
+    tarjeta.append(acciones);
     document.querySelector('#equipo').append(tarjeta);
 
     const reflexion = elemento('details', '', 'card');
@@ -122,17 +134,35 @@ function mostrarHabilidades() {
 const filtros = document.querySelector('#filtros');
 const lista = document.querySelector('#lista-evidencias');
 const estado = document.querySelector('#estado-evidencias');
+const filtroIntegrante = document.querySelector('#filtro-integrante');
+const tituloEvidencias = document.querySelector('#titulo-evidencias');
+
+function seleccionarIntegranteDesdeURL() {
+  const id = new URLSearchParams(location.search).get('integrante');
+  filtroIntegrante.value = equipo.some(persona => persona.id === id) ? id : '';
+}
+
+function normalizarNombre(nombre) {
+  return nombre?.normalize('NFC').trim().replace(/\s+/g, ' ').toLocaleLowerCase('es');
+}
 
 function mostrarEvidencias(unidad) {
   filtroActivo = unidad;
+  const integrante = equipo.find(persona => persona.id === filtroIntegrante.value);
+  const nombre = normalizarNombre(integrante?.nombre);
+  tituloEvidencias.textContent = integrante
+    ? traducir('Portafolio de {0}', integrante.nombre)
+    : traducir('Evidencias del portafolio');
   const visibles = [...publicacionesRemotas, ...evidenciasAprobadas]
-    .filter(evidencia => !unidad || evidencia.unidad === unidad);
+    .filter(evidencia => (!unidad || evidencia.unidad === unidad)
+      && (!integrante || normalizarNombre(evidencia.estudiante) === nombre));
   lista.replaceChildren();
   lista.hidden = !visibles.length;
   estado.classList.toggle('empty', !visibles.length);
   estado.textContent = visibles.length
     ? traducir("Evidencias disponibles: {0}.", visibles.length)
-    : unidad ? traducir("Aún no hay evidencias aprobadas en la Unidad {0} — {1}.", unidad, unidades[unidad])
+    : integrante ? traducir('Este integrante aún no tiene evidencias aprobadas para esta selección.')
+      : unidad ? traducir("Aún no hay evidencias aprobadas en la Unidad {0} — {1}.", unidad, unidades[unidad])
       : traducir('Aún no hay evidencias aprobadas. Aquí aparecerán los trabajos autorizados para su publicación.');
 
   visibles.forEach(evidencia => {
@@ -209,6 +239,16 @@ filtros.addEventListener('click', evento => {
   if (!boton) return;
   filtros.querySelectorAll('button').forEach(opcion => opcion.setAttribute('aria-pressed', String(opcion === boton)));
   mostrarEvidencias(boton.dataset.unidad);
+});
+
+filtroIntegrante.append(...equipo.map(persona => new Option(persona.nombre, persona.id)));
+seleccionarIntegranteDesdeURL();
+filtroIntegrante.addEventListener('change', () => {
+  const url = new URL(location.href);
+  if (filtroIntegrante.value) url.searchParams.set('integrante', filtroIntegrante.value);
+  else url.searchParams.delete('integrante');
+  history.replaceState(null, '', url);
+  mostrarEvidencias(filtroActivo);
 });
 
 mostrarEquipo();

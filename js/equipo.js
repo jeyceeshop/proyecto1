@@ -1,6 +1,7 @@
 // Incluir únicamente los datos facilitados para el portafolio público.
 const equipo = [
   {
+    id: 'julian-cueto',
     nombre: 'Julian Cueto',
     carrera: 'Big Data y Ciencia de Datos',
     biografia: [
@@ -19,6 +20,7 @@ const equipo = [
     ],
   },
   {
+    id: 'rolando-guerrero',
     nombre: 'Rolando Guerrero',
     carrera: 'Técnico en Ciberseguridad',
     biografia: [
@@ -35,6 +37,7 @@ const equipo = [
     ],
   },
   {
+    id: 'anel-carrera-polanco',
     nombre: 'Anel Carrera Polanco',
     carrera: 'Big Data y Ciencia de Datos',
     habilidades: [
@@ -48,6 +51,7 @@ const equipo = [
     ],
   },
   {
+    id: 'luis-gaitan',
     nombre: 'Luis Gaitán',
     carrera: 'Técnico en Desarrollo de Software',
     biografia: [
@@ -64,6 +68,7 @@ const equipo = [
     ],
   },
   {
+    id: 'billy-gutierrez',
     nombre: 'Billy Gutierrez',
     carrera: 'Big Data y Ciencia de Datos',
     biografia: [

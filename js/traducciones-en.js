@@ -1,5 +1,11 @@
 // Catálogo en inglés de los textos de la interfaz y la investigación.
 const traduccionesIngles = {
+  "Este integrante aún no tiene evidencias aprobadas para esta selección.": "This team member has no approved submissions for this selection yet.",
+  "Evidencias del portafolio": "Portfolio submissions",
+  "Portafolio de {0}": "{0}'s portfolio",
+  "Subir mis evidencias": "Upload my submissions",
+  "Todos los integrantes": "All team members",
+  "Ver portafolio individual": "View individual portfolio",
   "Aporte": "Contribution",
   "Big Data y Ciencia de Datos": "Big Data and Data Science",
   "Habilidades aplicadas": "Skills applied",

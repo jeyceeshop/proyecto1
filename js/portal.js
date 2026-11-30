@@ -36,6 +36,7 @@ let archivosSeleccionados = [];
 let revisando;
 let decision;
 let operacionEnCurso = false;
+let abrirCargaAlEntrar = new URLSearchParams(location.search).get('subir') === '1';
 
 function nodo(tag, texto, clase) {
   const elemento = document.createElement(tag);
@@ -360,6 +361,10 @@ async function mostrarSesion(sesion) {
   await cargarPanel();
   $('#panel').hidden = false;
   informar('');
+  if (abrirCargaAlEntrar) {
+    abrirCargaAlEntrar = false;
+    abrirEditor(null);
+  }
 }
 
 for (const [valorMateria, nombre] of Object.entries(materias)) {
