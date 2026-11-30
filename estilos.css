@@ -519,3 +519,23 @@ dialog::backdrop { background: #040b16b8; }
 @media (max-width: 879px) {
   .research-photo { scroll-margin-top: 144px; }
 }
+
+.language-select {
+  min-height: 44px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding-inline: 7px;
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+  font-size: .83rem;
+  font-weight: 700;
+}
+@media (max-width: 420px) {
+  .header-inner { gap: 8px; }
+  .header-controls { gap: 4px; }
+  .brand { font-size: .67rem; gap: 5px; }
+  .brand img { width: 32px; height: auto; }
+  .menu-toggle span { display: none; }
+  .menu-toggle { min-width: 44px; justify-content: center; }
+}

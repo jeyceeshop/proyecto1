@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Aprende cómo se detectan amenazas digitales y practica con ocho casos ficticios en este proyecto académico del ITSE.">
   <title>Detección Inteligente de Amenazas Digitales · ITSE</title>
+  <script src="js/traducciones-en.js"></script>
+  <script src="js/idioma.js"></script>
   <script src="js/tema.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <link rel="preload" as="image" href="img/recursos/operaciones.webp">
@@ -17,8 +19,12 @@
     <div class="wrap header-inner">
       <a class="brand" href="index.html"><img src="img/recursos/itse.svg" alt="" width="44" height="32"><span>AMENAZAS DIGITALES<small>ITSE PANAMÁ · HDI2000</small></span></a>
       <div class="header-controls">
+        <select class="language-select" data-language aria-label="Idioma" hidden>
+          <option value="es" lang="es">ES</option>
+          <option value="en" lang="en">EN</option>
+        </select>
       <button class="theme-toggle" data-theme-toggle type="button" aria-label="Tema claro" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
-      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="navegacion"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg><span>Menú</span></button>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menú" aria-expanded="false" aria-controls="navegacion"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg><span>Menú</span></button>
       </div>
       <nav id="navegacion" aria-label="Navegación principal">
         <a href="index.html" aria-current="page">Inicio</a>
@@ -114,5 +120,6 @@
     </section>
   </main>
   <footer class="wrap footer"><p>© <span data-year></span> Detección Inteligente de Amenazas Digitales · ITSE</p><p>Hecho con HTML, Tailwind CSS y JavaScript, con apoyo de IA.</p><a href="#contenido">Volver arriba</a></footer>
+  <script>activarIdioma()</script>
 </body>
 </html>

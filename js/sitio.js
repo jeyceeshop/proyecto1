@@ -139,7 +139,7 @@ if (document.querySelector('.home-modules')) {
     evidencias: 'portafolio.html', 'linea-de-tiempo': 'portafolio.html',
     reflexion: 'portafolio.html', contacto: 'portafolio.html',
   };
-  if (Object.hasOwn(rutas, seccion)) location.replace(rutas[seccion] + location.hash);
+  if (Object.hasOwn(rutas, seccion)) location.replace(rutas[seccion] + location.search + location.hash);
 }
 
 // Si una imagen externa se bloquea, conservar visible la ficha de procedencia.

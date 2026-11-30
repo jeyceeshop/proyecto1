@@ -8,26 +8,26 @@ const equipo = [
 ];
 
 const habilidades = [
-  ['Google Workspace y Microsoft Teams', 'Organización de archivos, edición compartida y coordinación de actividades de clase.', 'M4 6h16v10H8l-4 4z M8 10h8'],
-  ['Seguridad digital', 'Reconocimiento de señales de fraude y protección de cuentas e información personal.', 'M12 3l8 3v6c0 5-5 8-8 9-3-1-8-4-8-9V6z M9 12l2 2 4-4'],
-  ['Microsoft Word y normas APA', 'Preparación de documentos académicos con estructura, citas y referencias.', 'M6 3h9l3 3v15H6z M9 10h6m-6 4h6m-6 4h4'],
-  ['Microsoft Excel', 'Uso de fórmulas, tablas y gráficos para organizar y analizar datos de clase.', 'M4 4h16v16H4z M4 9h16M4 14h16M10 9v11'],
-  ['Microsoft PowerPoint', 'Diseño de diapositivas que sintetizan información y apoyan una explicación oral.', 'M4 4h16v12H4z M12 16v5m-4 0h8 M8 12l3-3 2 2 3-4'],
-  ['Inteligencia artificial responsable', 'Formulación de consultas, verificación de respuestas y registro del apoyo recibido.', 'M12 3v4m0 10v4M3 12h4m10 0h4M8 8h8v8H8z'],
-  ['PSeInt y algoritmos', 'Representación de soluciones paso a paso con decisiones, ciclos y estructuras de datos.', 'M9 3h6v5H9z M12 8v4m-6 4v-4h12v4 M3 16h6v5H3z M15 16h6v5h-6z'],
-  ['HTML5', 'Estructuración del contenido web con secciones, enlaces y encabezados semánticos.', 'M8 6l-6 6 6 6m8-12 6 6-6 6m-2-14-4 16'],
-  ['Tailwind CSS', 'Uso de clases utilitarias para controlar el espaciado y adaptar la composición.', 'M4 5h16v14H4z M4 10h16m-10 0v9'],
-  ['JavaScript', 'Implementación del menú, los filtros y otras interacciones directamente en el navegador.', 'M13 2L5 13h6l-1 9 9-12h-6z'],
-  ['Git y GitHub', 'Registro de cambios del proyecto y coordinación del trabajo en un repositorio compartido.', 'M6 6v12m0-5h7a4 4 0 0 0 4-4V6 M4 3h4v3H4z M15 3h4v3h-4z M4 18h4v3H4z'],
-  ['Vercel', 'Preparación de un sitio estático y revisión de sus páginas y recursos tras el despliegue.', 'M4 19L12 5l8 14z'],
+  [traducir('Google Workspace y Microsoft Teams'), traducir('Organización de archivos, edición compartida y coordinación de actividades de clase.'), 'M4 6h16v10H8l-4 4z M8 10h8'],
+  ['Seguridad digital', traducir('Reconocimiento de señales de fraude y protección de cuentas e información personal.'), 'M12 3l8 3v6c0 5-5 8-8 9-3-1-8-4-8-9V6z M9 12l2 2 4-4'],
+  [traducir('Microsoft Word y normas APA'), traducir('Preparación de documentos académicos con estructura, citas y referencias.'), 'M6 3h9l3 3v15H6z M9 10h6m-6 4h6m-6 4h4'],
+  ['Microsoft Excel', traducir('Uso de fórmulas, tablas y gráficos para organizar y analizar datos de clase.'), 'M4 4h16v16H4z M4 9h16M4 14h16M10 9v11'],
+  ['Microsoft PowerPoint', traducir('Diseño de diapositivas que sintetizan información y apoyan una explicación oral.'), 'M4 4h16v12H4z M12 16v5m-4 0h8 M8 12l3-3 2 2 3-4'],
+  ['Inteligencia artificial responsable', traducir('Formulación de consultas, verificación de respuestas y registro del apoyo recibido.'), 'M12 3v4m0 10v4M3 12h4m10 0h4M8 8h8v8H8z'],
+  [traducir('PSeInt y algoritmos'), traducir('Representación de soluciones paso a paso con decisiones, ciclos y estructuras de datos.'), 'M9 3h6v5H9z M12 8v4m-6 4v-4h12v4 M3 16h6v5H3z M15 16h6v5h-6z'],
+  ['HTML5', traducir('Estructuración del contenido web con secciones, enlaces y encabezados semánticos.'), 'M8 6l-6 6 6 6m8-12 6 6-6 6m-2-14-4 16'],
+  ['Tailwind CSS', traducir('Uso de clases utilitarias para controlar el espaciado y adaptar la composición.'), 'M4 5h16v14H4z M4 10h16m-10 0v9'],
+  ['JavaScript', traducir('Implementación del menú, los filtros y otras interacciones directamente en el navegador.'), 'M13 2L5 13h6l-1 9 9-12h-6z'],
+  [traducir('Git y GitHub'), traducir('Registro de cambios del proyecto y coordinación del trabajo en un repositorio compartido.'), 'M6 6v12m0-5h7a4 4 0 0 0 4-4V6 M4 3h4v3H4z M15 3h4v3h-4z M4 18h4v3H4z'],
+  ['Vercel', traducir('Preparación de un sitio estático y revisión de sus páginas y recursos tras el despliegue.'), 'M4 19L12 5l8 14z'],
 ];
 
 const unidades = {
-  I: 'Habilidades digitales',
-  II: 'Web y seguridad digital',
-  III: 'Ofimática',
+  I: traducir('Habilidades digitales'),
+  II: traducir('Web y seguridad digital'),
+  III: traducir('Ofimática'),
   IV: 'Algoritmos',
-  V: 'Creación de contenido',
+  V: traducir('Creación de contenido'),
 };
 
 // Cada publicación autorizada incluye titulo, unidad, estudiante, descripcion, aprendizaje,
@@ -51,29 +51,29 @@ function enlace(texto, destino, clase) {
 
 function mostrarEquipo() {
   equipo.forEach((persona, indice) => {
-    const nombre = persona.nombre || `Integrante ${indice + 1}`;
+    const nombre = persona.nombre || traducir("Integrante {0}", indice + 1);
     const tarjeta = elemento('article', '', 'card team-card');
     const foto = elemento('img');
     foto.src = persona.foto || 'img/recursos/avatar.svg';
-    foto.alt = persona.foto ? `Retrato de ${nombre}` : '';
+    foto.alt = persona.foto ? traducir("Retrato de {0}", nombre) : '';
     foto.width = foto.height = 64;
     foto.loading = 'lazy';
     const detalles = elemento('details');
-    detalles.append(elemento('summary', 'Presentación y aporte'),
-      elemento('p', persona.biografia || 'Presentación pendiente de editar.'),
-      elemento('p', `Habilidades: ${persona.habilidades.join(', ') || 'Pendientes de editar.'}`),
-      elemento('p', `Aporte: ${persona.aporte || 'Pendiente de editar.'}`));
-    tarjeta.append(foto, elemento('h3', nombre), elemento('p', persona.carrera || 'Carrera pendiente de editar'), detalles);
+    detalles.append(elemento('summary', traducir('Presentación y aporte')),
+      elemento('p', persona.biografia || traducir('Presentación pendiente de editar.')),
+      elemento('p', traducir("Habilidades: {0}", persona.habilidades.join(', ') || traducir('Pendientes de editar.'))),
+      elemento('p', traducir("Aporte: {0}", persona.aporte || traducir('Pendiente de editar.'))));
+    tarjeta.append(foto, elemento('h3', nombre), elemento('p', persona.carrera || traducir('Carrera pendiente de editar')), detalles);
     document.querySelector('#equipo').append(tarjeta);
 
     const reflexion = elemento('details', '', 'card');
-    reflexion.append(elemento('summary', nombre), elemento('p', persona.reflexion || 'Reflexión individual pendiente.'));
+    reflexion.append(elemento('summary', nombre), elemento('p', persona.reflexion || traducir('Reflexión individual pendiente.')));
     document.querySelector('#reflexiones').append(reflexion);
 
     const contacto = elemento('article', '', 'card');
     contacto.append(elemento('h3', nombre));
     const correo = elemento('p');
-    correo.append(persona.correo ? enlace(persona.correo, `mailto:${persona.correo}`) : 'Correo institucional pendiente de autorización.');
+    correo.append(persona.correo ? enlace(persona.correo, `mailto:${persona.correo}`) : traducir('Correo institucional pendiente de autorización.'));
     contacto.append(correo);
     if (persona.linkedin) contacto.append(enlace('LinkedIn', persona.linkedin));
     document.querySelector('#contactos').append(contacto);
@@ -113,16 +113,16 @@ function mostrarEvidencias(unidad) {
   lista.hidden = !visibles.length;
   estado.classList.toggle('empty', !visibles.length);
   estado.textContent = visibles.length
-    ? `Evidencias disponibles: ${visibles.length}.`
-    : unidad ? `Aún no hay evidencias aprobadas en la Unidad ${unidad} — ${unidades[unidad]}.`
-      : 'Aún no hay evidencias aprobadas. Aquí aparecerán los trabajos autorizados para su publicación.';
+    ? traducir("Evidencias disponibles: {0}.", visibles.length)
+    : unidad ? traducir("Aún no hay evidencias aprobadas en la Unidad {0} — {1}.", unidad, unidades[unidad])
+      : traducir('Aún no hay evidencias aprobadas. Aquí aparecerán los trabajos autorizados para su publicación.');
 
   visibles.forEach(evidencia => {
     const tarjeta = elemento('article', '', 'card evidence-card');
     const archivos = evidencia.archivos ?? [evidencia];
     let indice = 0;
     const vista = elemento('div', '', 'evidence-media');
-    const abrir = enlace('Ver evidencia', archivos[0].archivo, 'button');
+    const abrir = enlace(traducir('Ver evidencia'), archivos[0].archivo, 'button');
     const posicion = elemento('span', '');
     posicion.setAttribute('aria-live', 'polite');
 
@@ -130,15 +130,15 @@ function mostrarEvidencias(unidad) {
       const archivo = archivos[indice];
       const previa = archivo.vistaPrevia
         ? elemento('img', '', 'evidence-preview')
-        : elemento('div', archivo.nombre || 'Documento académico', 'evidence-preview');
+        : elemento('div', archivo.nombre || traducir('Documento académico'), 'evidence-preview');
       if (archivo.vistaPrevia) {
         previa.src = archivo.vistaPrevia;
-        previa.alt = archivo.textoVistaPrevia || `Vista previa de ${evidencia.titulo}, archivo ${indice + 1}`;
+        previa.alt = archivo.textoVistaPrevia || traducir("Vista previa de {0}, archivo {1}", evidencia.titulo, indice + 1);
         previa.loading = 'lazy';
       }
       vista.replaceChildren(previa);
       abrir.href = archivo.archivo;
-      posicion.textContent = `${indice + 1} de ${archivos.length}`;
+      posicion.textContent = traducir("{0} de {1}", indice + 1, archivos.length);
     }
 
     mostrarArchivo();
@@ -158,7 +158,7 @@ function mostrarEvidencias(unidad) {
     tarjeta.append(vista);
     if (archivos.length > 1) {
       const controles = elemento('div', '', 'evidence-carousel-controls');
-      for (const [paso, texto, etiqueta] of [[-1, '‹', 'Archivo anterior'], [1, '›', 'Archivo siguiente']]) {
+      for (const [paso, texto, etiqueta] of [[-1, '‹', traducir('Archivo anterior')], [1, '›', traducir('Archivo siguiente')]]) {
         const boton = elemento('button', texto, 'button small');
         boton.type = 'button';
         boton.setAttribute('aria-label', etiqueta);
@@ -172,15 +172,15 @@ function mostrarEvidencias(unidad) {
       tarjeta.append(controles);
     }
     tarjeta.append(elemento('h3', evidencia.titulo),
-      elemento('p', `Unidad ${evidencia.unidad} — ${unidades[evidencia.unidad]} · ${evidencia.estudiante}`),
-      elemento('p', evidencia.descripcion), elemento('p', `Lo que aprendí: ${evidencia.aprendizaje}`),
+      elemento('p', traducir("Unidad {0} — {1} · {2}", evidencia.unidad, unidades[evidencia.unidad], evidencia.estudiante)),
+      elemento('p', evidencia.descripcion), elemento('p', traducir("Lo que aprendí: {0}", evidencia.aprendizaje)),
       abrir);
     lista.append(tarjeta);
   });
 }
 
 ['', ...Object.keys(unidades)].forEach(unidad => {
-  const boton = elemento('button', unidad ? `Unidad ${unidad}` : 'Todas');
+  const boton = elemento('button', unidad ? traducir("Unidad {0}", unidad) : traducir('Todas'));
   boton.type = 'button';
   boton.dataset.unidad = unidad;
   boton.setAttribute('aria-pressed', String(!unidad));
