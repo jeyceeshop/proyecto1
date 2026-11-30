@@ -7,6 +7,7 @@
   <title>Detección Inteligente de Amenazas Digitales · ITSE</title>
   <script src="js/tema.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="preload" as="image" href="img/recursos/operaciones.webp">
   <link rel="stylesheet" href="estilos.css">
   <script src="js/sitio.js" defer></script>
 </head>
@@ -14,40 +15,39 @@
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="index.html"><img src="img/recursos/escudo.svg" alt="" width="38" height="38"><span>AMENAZAS DIGITALES<small>ITSE PANAMÁ</small></span></a>
+      <a class="brand" href="index.html"><img src="img/recursos/itse.svg" alt="" width="44" height="32"><span>AMENAZAS DIGITALES<small>ITSE PANAMÁ</small></span></a>
       <div class="header-controls">
       <button class="theme-toggle" data-theme-toggle type="button" aria-label="Tema claro" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
       <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="navegacion"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg><span>Menú</span></button>
       </div>
       <nav id="navegacion" aria-label="Navegación principal">
         <a href="index.html" aria-current="page">Inicio</a><a href="ciberseguridad.html">Guía de amenazas</a><a href="ciberseguridad.html#datos-y-seguridad">Datos e IA</a><a href="laboratorio.html">Laboratorio</a><a href="portafolio.html">Portafolio</a>
-        <a href="portafolio.html#linea-de-tiempo">Línea de tiempo</a>
+        <a href="portafolio.html#sobre-mi">Integrantes</a>
+        <a href="portafolio.html#contacto">Contacto</a>
         <a class="button small" href="portal.html">Portal de estudiantes</a>
       </nav>
     </div>
   </header>
   <main id="contenido">
     <section class="hero" id="inicio" aria-labelledby="titulo">
-      <div class="wrap hero-layout grid-cols-1 min-[900px]:grid-cols-[1.1fr_1fr]">
+      <div class="wrap hero-layout">
         <div class="hero-content">
-          <p class="eyebrow">Proyecto final 2026</p>
+          <p class="eyebrow">Habilidades digitales · ITSE Panamá</p>
           <h1 id="titulo">Detección inteligente de <span>amenazas digitales</span></h1>
-          <p class="hero-lead">Un proyecto del ITSE que conecta el análisis de datos con la ciberseguridad para entender cómo se detectan y se revisan las amenazas digitales.</p>
           <div class="hero-actions">
-            <a class="button primary" href="laboratorio.html">Probar el laboratorio</a>
-            <a class="button" href="#como-funciona">Cómo se detecta una amenaza</a>
+            <a class="button primary" href="#introduccion">Explorar el proyecto</a>
+            <a class="button" href="laboratorio.html">Probar el laboratorio</a>
           </div>
         </div>
-        <figure class="hero-art">
-          <img src="img/recursos/operaciones.webp" width="768" height="512" fetchpriority="high" alt="Dos analistas revisan mapas y datos en las pantallas de un centro de operaciones de ciberseguridad">
-        </figure>
-        <dl class="hero-meta">
-          <div class="institution-credit"><dt>Institución</dt><dd><img src="img/recursos/itse.svg" width="64" height="46" alt="ITSE">Instituto Técnico Superior Especializado</dd></div>
-        </dl>
       </div>
     </section>
+    <section class="section wrap editorial-intro" id="introduccion" aria-labelledby="intro-titulo">
+      <h2 id="intro-titulo">Introducción</h2>
+      <p>Un proyecto del Instituto Técnico Superior Especializado que conecta el análisis de datos con la ciberseguridad para entender cómo se detectan y se revisan las amenazas digitales.</p>
+      <a class="text-link" href="ciberseguridad.html#objetivos">Conoce los objetivos del proyecto <span aria-hidden="true">→</span></a>
+    </section>
     <section class="section wrap home-modules" aria-labelledby="explorar">
-      <h2 id="explorar">Explora el proyecto</h2>
+      <h2 id="explorar">Guía, laboratorio y portafolio</h2>
       <div class="module-grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
         <a class="module-card card" href="ciberseguridad.html">
           <img src="img/recursos/red.svg" width="640" height="520" alt="Escudo digital rodeado de nodos conectados que representan una red protegida" loading="lazy">
