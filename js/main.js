@@ -1,12 +1,3 @@
-// Completar solo con información que cada integrante autorice publicar.
-const equipo = [
-  { nombre: '', carrera: '', foto: '', biografia: '', habilidades: [], aporte: '', reflexion: '', correo: '', linkedin: '' },
-  { nombre: '', carrera: '', foto: '', biografia: '', habilidades: [], aporte: '', reflexion: '', correo: '', linkedin: '' },
-  { nombre: '', carrera: '', foto: '', biografia: '', habilidades: [], aporte: '', reflexion: '', correo: '', linkedin: '' },
-  { nombre: '', carrera: '', foto: '', biografia: '', habilidades: [], aporte: '', reflexion: '', correo: '', linkedin: '' },
-  { nombre: '', carrera: '', foto: '', biografia: '', habilidades: [], aporte: '', reflexion: '', correo: '', linkedin: '' },
-];
-
 const habilidades = [
   [traducir('Google Workspace y Microsoft Teams'), traducir('Organización de archivos, edición compartida y coordinación de actividades de clase.'), 'M4 6h16v10H8l-4 4z M8 10h8'],
   ['Seguridad digital', traducir('Reconocimiento de señales de fraude y protección de cuentas e información personal.'), 'M12 3l8 3v6c0 5-5 8-8 9-3-1-8-4-8-9V6z M9 12l2 2 4-4'],
@@ -49,6 +40,12 @@ function enlace(texto, destino, clase) {
   return nodo;
 }
 
+function parrafoPersonal(texto) {
+  const parrafo = elemento('p', texto);
+  parrafo.lang = 'es';
+  return parrafo;
+}
+
 function mostrarEquipo() {
   equipo.forEach((persona, indice) => {
     const nombre = persona.nombre || traducir("Integrante {0}", indice + 1);
@@ -59,15 +56,36 @@ function mostrarEquipo() {
     foto.width = foto.height = 64;
     foto.loading = 'lazy';
     const detalles = elemento('details');
-    detalles.append(elemento('summary', traducir('Presentación y aporte')),
-      elemento('p', persona.biografia || traducir('Presentación pendiente de editar.')),
-      elemento('p', traducir("Habilidades: {0}", persona.habilidades.join(', ') || traducir('Pendientes de editar.'))),
-      elemento('p', traducir("Aporte: {0}", persona.aporte || traducir('Pendiente de editar.'))));
-    tarjeta.append(foto, elemento('h3', nombre), elemento('p', persona.carrera || traducir('Carrera pendiente de editar')), detalles);
+    detalles.append(elemento('summary', traducir('Presentación y aporte')));
+    if (persona.biografia?.length) {
+      detalles.append(...persona.biografia.map(texto => parrafoPersonal(texto)));
+    } else {
+      detalles.append(elemento('p', traducir('Presentación pendiente de editar.')));
+    }
+
+    if (persona.habilidades.length) {
+      const lista = elemento('ul', '', 'team-skills');
+      lista.lang = 'es';
+      lista.append(...persona.habilidades.map(habilidad => elemento('li', habilidad)));
+      detalles.append(elemento('p', traducir('Habilidades aplicadas')), lista);
+    }
+
+    const aporte = elemento('p');
+    aporte.append(elemento('strong', traducir('Aporte')), ': ');
+    const textoAporte = elemento('span', persona.aporte || traducir('Pendiente de editar.'));
+    if (persona.aporte) textoAporte.lang = 'es';
+    aporte.append(textoAporte);
+    detalles.append(aporte);
+    tarjeta.append(foto, elemento('h3', nombre), elemento('p', traducir(persona.carrera)), detalles);
     document.querySelector('#equipo').append(tarjeta);
 
     const reflexion = elemento('details', '', 'card');
-    reflexion.append(elemento('summary', nombre), elemento('p', persona.reflexion || traducir('Reflexión individual pendiente.')));
+    reflexion.append(elemento('summary', nombre));
+    if (persona.reflexion?.length) {
+      reflexion.append(...persona.reflexion.map(texto => parrafoPersonal(texto)));
+    } else {
+      reflexion.append(elemento('p', traducir('Reflexión individual pendiente.')));
+    }
     document.querySelector('#reflexiones').append(reflexion);
 
     const contacto = elemento('article', '', 'card');

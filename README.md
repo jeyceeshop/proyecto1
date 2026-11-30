@@ -24,7 +24,7 @@ Como alternativa, ejecuta `python -m http.server 8000` desde la raíz y abre el 
 - `js/supabase-config.js` conecta el navegador y `supabase/schema.sql` instala las tablas, políticas y buckets.
 - [Guía de sustentación](GUIA-SUSTENTACION.md) y [plantilla de bitácora de IA](PLANTILLA-BITACORA-IA.md).
 
-Para publicar datos del equipo, completa los campos de `equipo` en `js/main.js` con la autorización de cada persona. Para agregar una evidencia autorizada por el coordinador, guarda el PDF o la imagen en `docs/` y añade un objeto a `evidenciasAprobadas` con los campos `titulo`, `unidad` (I a V), `estudiante`, `descripcion`, `aprendizaje` y `archivo`. Puedes incluir `vistaPrevia` y `textoVistaPrevia`. Todo archivo dentro del sitio publicado puede ser accesible por su URL. Revisa los archivos antes de incorporarlos y mantén los originales privados fuera del sitio.
+Para publicar datos del equipo, completa los campos de `equipo` en `js/equipo.js` con la autorización de cada persona. Para agregar una evidencia autorizada por el coordinador, guarda el PDF o la imagen en `docs/` y añade un objeto a `evidenciasAprobadas` con los campos `titulo`, `unidad` (I a V), `estudiante`, `descripcion`, `aprendizaje` y `archivo`. Puedes incluir `vistaPrevia` y `textoVistaPrevia`. Todo archivo dentro del sitio publicado puede ser accesible por su URL. Revisa los archivos antes de incorporarlos y mantén los originales privados fuera del sitio.
 
 ## Portal y seguridad
 

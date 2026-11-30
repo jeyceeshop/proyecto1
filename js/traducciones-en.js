@@ -1,5 +1,10 @@
 // Catálogo en inglés de los textos de la interfaz y la investigación.
 const traduccionesIngles = {
+  "Aporte": "Contribution",
+  "Big Data y Ciencia de Datos": "Big Data and Data Science",
+  "Habilidades aplicadas": "Skills applied",
+  "Técnico en Ciberseguridad": "Cybersecurity Technician",
+  "Técnico en Desarrollo de Software": "Software Development Technician",
   "1. Planteamiento de la investigación": "1. Research problem",
   "1.1. Tema": "1.1. Topic",
   "1.2. Pregunta de investigación": "1.2. Research question",
