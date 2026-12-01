@@ -542,3 +542,13 @@ dialog::backdrop { background: #040b16b8; }
 
 .research-authors { margin: 0; padding: 0; list-style: none; }
 .team-skills { margin: 6px 0; padding-inline-start: 23px; list-style: disc; color: var(--secundario); }
+
+.english-portfolios {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.english-portfolios .button { width: 100%; justify-content: space-between; text-align: start; }
+.english-portfolios span { color: var(--secundario); white-space: nowrap; }

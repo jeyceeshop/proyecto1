@@ -1,5 +1,6 @@
 // Catálogo en inglés de los textos de la interfaz y la investigación.
 const traduccionesIngles = {
+  "Portafolios de Inglés": "English portfolios",
   "Esta evidencia se guarda en el perfil de {0}.": "This submission is saved to {0}’s profile.",
   "Aporte": "Contribution",
   "Big Data y Ciencia de Datos": "Big Data and Data Science",
