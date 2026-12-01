@@ -552,3 +552,15 @@ dialog::backdrop { background: #040b16b8; }
 }
 .english-portfolios .button { width: 100%; justify-content: space-between; text-align: start; }
 .english-portfolios span { color: var(--secundario); white-space: nowrap; }
+
+.writing-portfolio { margin-top: 16px; }
+.writing-resources {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.writing-resources .button { width: 100%; justify-content: space-between; text-align: start; }
+.writing-resources .button span { color: var(--secundario); white-space: nowrap; }
