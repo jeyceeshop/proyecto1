@@ -1,5 +1,11 @@
 // Catálogo en inglés de los textos de la interfaz y la investigación.
 const traduccionesIngles = {
+  "Ampliar foto": "Enlarge photo",
+  "Diapositiva de clase sobre el orden de los números enteros": "Class slide showing how integers are ordered",
+  "Ejercicio resuelto de clasificación y equivalencia de fracciones": "Completed exercise on classifying fractions and finding equivalents",
+  "Ejercicios de conversión entre fracciones impropias y números mixtos": "Exercises on converting between improper fractions and mixed numbers",
+  "Ejercicio de recta numérica, simplificación y comparación de racionales": "Exercise on the number line, simplification, and comparison of rational numbers",
+  "Evaluación resuelta de suma de fracciones": "Completed fraction addition assessment",
   "Presentación de Matemática": "Mathematics presentation",
   "Presentación grupal · CRA14": "Group presentation · CRA14",
   "De los números reales a las fracciones": "From real numbers to fractions",

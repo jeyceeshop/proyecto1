@@ -606,3 +606,21 @@ dialog::backdrop { background: #040b16b8; }
 @media (max-width: 660px) {
   .math-slide { grid-template-columns: 1fr; }
 }
+
+.math-photo { margin: 0; min-width: 0; }
+.math-photo a {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--borde);
+  border-radius: 13px;
+  background: var(--fondo);
+  color: var(--enlace);
+  font-size: .85rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.math-photo img { display: block; max-width: 100%; max-height: min(58svh, 530px); width: auto; height: auto; border-radius: 5px; }
+.math-photo + div .math-example { min-height: 0; margin-top: 12px; padding: 12px; }
+.math-deck:fullscreen .math-photo img { max-height: min(55svh, 640px); }
