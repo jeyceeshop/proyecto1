@@ -1,5 +1,8 @@
 // Catálogo en inglés de los textos de la interfaz y la investigación.
 const traduccionesIngles = {
+  "Ver evidencias publicadas desde el portal": "View submissions published from the portal",
+  "Los nuevos envíos se publican en el portafolio. Comparte únicamente archivos autorizados para el público.": "New submissions are published in the portfolio. Share only files approved for public access.",
+  "Evidencia guardada. Consulta su estado en Mis evidencias.": "Submission saved. Check its status in My submissions.",
   "Portafolio de Habilidades Digitales · Julian Cueto": "Digital Skills Portfolio · Julian Cueto",
   "Taller 1": "Workshop 1",
   "Taller 5 · Mismo prompt, distintas IAs": "Workshop 5 · Same prompt, different AI tools",

@@ -207,7 +207,7 @@ mostrarEquipo();
 mostrarHabilidades();
 mostrarEvidencias('');
 
-// Las copias se sirven desde el bucket de publicaciones con acceso de solo lectura.
+// La vista pública indica cuándo una evidencia aprobada usa el archivo enviado.
 async function cargarPublicaciones() {
   try {
     const { conectarSupabase } = await import('./supabase-config.js');
@@ -215,11 +215,12 @@ async function cargarPublicaciones() {
     if (!cliente) return;
     const { data, error } = await cliente.from('approved_evidences').select('*');
     if (error) throw error;
-    const bucket = cliente.storage.from('evidencias-publicadas');
     const items = await Promise.all(data.map(async item => {
+      const bucket = cliente.storage.from(item.original_public_path ? 'evidencias-originales' : 'evidencias-publicadas');
+      const rutaBase = item.original_public_path ?? item.file_path;
       const adjuntos = [{ type: item.file_type }, ...(item.extra_files ?? [])];
       const archivos = await Promise.all(adjuntos.map(async (adjunto, indice) => {
-        const ruta = indice ? `${item.file_path}-${indice}` : item.file_path;
+        const ruta = indice ? `${rutaBase}-${indice}` : rutaBase;
         const renovar = () => bucket.createSignedUrl(ruta, 90);
         const { data: archivo, error: errorArchivo } = await renovar();
         if (errorArchivo) return null;

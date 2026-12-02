@@ -42,7 +42,7 @@ El portafolio público funciona con el listado local mientras falte la configura
 4. Completa `url` y `clavePublica` en `js/supabase-config.js` con la URL de la API y la clave publicable para navegador. Mantén las claves secretas y las contraseñas fuera de Git y del frontend.
 5. Ejecuta las comprobaciones del final de este documento antes de publicar trabajos reales.
 
-Los archivos originales están en un bucket privado, con lectura para el dueño y coordinación. La galería utiliza un segundo bucket privado que permite acceso a las copias aprobadas mediante enlaces firmados de 90 segundos. Retirar una publicación detiene la emisión de enlaces nuevos. Los emitidos anteriormente funcionan hasta su vencimiento. La copia retirada permanece privada y puede conservarse o limpiarse desde la administración.
+Ejecuta `supabase/evidence-auto-publication.sql` después de `supabase/evidence-attachments.sql` para publicar automáticamente los nuevos envíos del portal. La galería utiliza enlaces firmados de 90 segundos para los archivos de evidencias publicadas. Coordinación puede retirar una publicación y detener la emisión de nuevos enlaces. Los enlaces emitidos anteriormente funcionan hasta su vencimiento. Los archivos de envíos pendientes, rechazados o incompletos solo están disponibles para el propietario y coordinación.
 
 Ejecuta `supabase/evidence-attachments.sql` después de `supabase/evidence-subject.sql` antes de actualizar el portal. Cada evidencia admite de 1 a 10 archivos PDF, JPEG, PNG o WEBP, con un máximo de 100 MB en total. El límite global de Supabase Storage también se aplica a cada archivo. El navegador comprueba las firmas iniciales y la base valida el tamaño total al guardar. Las evidencias publicadas con varios archivos se recorren como un carrusel. Revisar el contenido antes de publicar sigue siendo responsabilidad de coordinación.
 
@@ -93,7 +93,7 @@ Se utilizó IA como apoyo para planificar y construir la primera versión del po
 
 ## Comprobaciones del portal cuando esté conectado
 
-Probar con una cuenta de estudiante y otra de coordinación. Confirmar que una carga válida queda pendiente y que un rechazo muestra el motivo. Verificar que el coordinador pueda aprobar y publicar una copia revisada. Confirmar desde una sesión sin iniciar que se pueda abrir la copia aprobada y que los archivos originales, los pendientes y los rechazados requieran acceso autorizado. Verificar también que un estudiante no pueda leer ni editar las evidencias de otro ni aprobar las suyas.
+Probar con una cuenta de estudiante y otra de coordinación. Confirmar que una carga nueva aparece en la galería sin revisión previa. Verificar que coordinación pueda retirar la publicación y que el motivo aparezca en el portal. Comprobar que una sesión sin iniciar solo pueda acceder a los archivos publicados. Verificar que un estudiante solo pueda editar o eliminar sus propios trabajos cuando el estado lo permita.
 
 ## Contenido educativo y laboratorio
 

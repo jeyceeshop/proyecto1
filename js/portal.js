@@ -171,6 +171,7 @@ function abrirEditor(item) {
   formulario.reset();
   informar('', '#editor-estado');
   $('#editor-titulo').textContent = item ? traducir('Editar evidencia') : traducir('Nueva evidencia');
+  $('#editor-publicacion').hidden = Boolean(item);
   $('#editor-propietario').textContent = traducir('Esta evidencia se guarda en el perfil de {0}.', perfil.full_name);
   $('#campo-archivo').hidden = Boolean(item);
   archivosSeleccionados = [];
@@ -278,7 +279,7 @@ async function guardar() {
     }
   }
   editor.close();
-  await actualizarTrasCambio(traducir('Evidencia guardada como pendiente.'));
+  await actualizarTrasCambio(traducir('Evidencia guardada. Consulta su estado en Mis evidencias.'));
 }
 
 async function actualizarTrasCambio(mensaje) {
