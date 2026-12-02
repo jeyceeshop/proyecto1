@@ -13,6 +13,7 @@
   <script src="js/sitio.js" defer></script>
   <script src="js/equipo.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/matematica.js" defer></script>
 </head>
 <body class="portfolio-page">
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -57,11 +58,87 @@
         <a class="button primary" href="#ingles">Inglés</a>
         <a class="button primary" href="#habilidades">Habilidades Digitales</a>
       </nav>
+      <section class="card math-deck" id="matematica" aria-labelledby="matematica-titulo" tabindex="-1">
+        <div class="math-deck-header">
+          <p class="eyebrow">Presentación grupal · CRA14</p>
+          <h3 id="matematica-titulo">Matemática</h3>
+          <p>De los números reales a las fracciones</p>
+        </div>
+        <div class="math-stage" aria-label="Presentación de Matemática">
+          <article class="math-slide" id="matematica-1" data-math-slide aria-labelledby="matematica-tema-1">
+            <div class="math-example"><span>ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ</span></div>
+            <div>
+              <h4 id="matematica-tema-1">Conjuntos numéricos</h4>
+              <p class="math-learning">Qué aprendimos</p>
+              <p>Aprendimos a clasificar números en naturales, enteros, racionales e irracionales, y a reconocer cómo se relacionan dentro de los números reales.</p>
+            </div>
+          </article>
+          <article class="math-slide" id="matematica-2" data-math-slide aria-labelledby="matematica-tema-2">
+            <div class="math-example"><span>−3 &lt; −1 &lt; 0 &lt; 2</span></div>
+            <div>
+              <h4 id="matematica-tema-2">Orden de los números enteros</h4>
+              <p class="math-learning">Qué aprendimos</p>
+              <p>Aprendimos a comparar enteros por su posición en la recta numérica. El que está más a la derecha es mayor, y el cero no es positivo ni negativo.</p>
+            </div>
+          </article>
+          <article class="math-slide" id="matematica-3" data-math-slide aria-labelledby="matematica-tema-3">
+            <div class="math-example"><span>ℚ = { a/b ∣ a, b ∈ ℤ, b ≠ 0 }</span></div>
+            <div>
+              <h4 id="matematica-tema-3">Recta numérica y números racionales</h4>
+              <p class="math-learning">Qué aprendimos</p>
+              <p>Aprendimos a ubicar números a ambos lados del cero y a expresar un número racional como un cociente de dos enteros con denominador distinto de cero.</p>
+            </div>
+          </article>
+          <article class="math-slide" id="matematica-4" data-math-slide aria-labelledby="matematica-tema-4">
+            <div class="math-example"><span>−7/5 &lt; 0 &lt; 7/5</span></div>
+            <div>
+              <h4 id="matematica-tema-4">Fracciones en la recta numérica</h4>
+              <p class="math-learning">Qué aprendimos</p>
+              <p>Aprendimos a dividir cada unidad en partes iguales según el denominador y a ubicar fracciones positivas y negativas en la recta.</p>
+            </div>
+          </article>
+          <article class="math-slide" id="matematica-5" data-math-slide aria-labelledby="matematica-tema-5">
+            <div class="math-example"><span>1/2 = 2/4</span></div>
+            <div>
+              <h4 id="matematica-tema-5">Tipos de fracciones y equivalencias</h4>
+              <p class="math-learning">Qué aprendimos</p>
+              <p>Aprendimos a distinguir fracciones propias, impropias y números mixtos, y a reconocer fracciones equivalentes que representan la misma cantidad.</p>
+            </div>
+          </article>
+          <article class="math-slide" id="matematica-6" data-math-slide aria-labelledby="matematica-tema-6">
+            <div class="math-example"><span>11/3 = 3 + 2/3</span></div>
+            <div>
+              <h4 id="matematica-tema-6">Conversión entre fracciones y números mixtos</h4>
+              <p class="math-learning">Qué aprendimos</p>
+              <p>Aprendimos a usar el cociente y el residuo para convertir una fracción impropia en un número mixto. Al revisar el ejercicio, corregimos el residuo de 11 ÷ 3: es 2.</p>
+            </div>
+          </article>
+          <article class="math-slide" id="matematica-7" data-math-slide aria-labelledby="matematica-tema-7">
+            <div class="math-example"><span>15/75 = 1/5</span></div>
+            <div>
+              <h4 id="matematica-tema-7">Orden y simplificación de números racionales</h4>
+              <p class="math-learning">Qué aprendimos</p>
+              <p>Aprendimos a simplificar fracciones sin cambiar su valor y a usar la recta numérica y los signos &lt; y &gt; para comparar racionales.</p>
+            </div>
+          </article>
+          <article class="math-slide" id="matematica-8" data-math-slide aria-labelledby="matematica-tema-8">
+            <div class="math-example"><span>6/8 + 1/9 = 31/36</span></div>
+            <div>
+              <h4 id="matematica-tema-8">Suma de fracciones</h4>
+              <p class="math-learning">Qué aprendimos</p>
+              <p>Aprendimos a sumar numeradores cuando los denominadores son iguales. Si son distintos, buscamos un denominador común y simplificamos el resultado cuando es posible.</p>
+            </div>
+          </article>
+        </div>
+        <nav class="math-controls" aria-label="Temas de la presentación" hidden>
+          <button class="button small" type="button" id="math-prev" aria-label="Diapositiva anterior">←</button>
+          <select class="language-select" id="math-topic" aria-label="Temas de la presentación"></select>
+          <button class="button small" type="button" id="math-next" aria-label="Siguiente diapositiva">→</button>
+          <button class="button small" type="button" id="math-fullscreen" hidden>Pantalla completa</button>
+          <span id="math-position" role="status"></span>
+        </nav>
+      </section>
       <div class="subject-grid">
-        <section class="card" id="matematica">
-          <h3>Matemática</h3>
-          <p>Evidencias pendientes de publicación.</p>
-        </section>
         <section class="card" id="ingles" aria-labelledby="ingles-titulo">
           <h3 id="ingles-titulo">Inglés</h3>
           <ul class="english-portfolios" aria-label="Portafolios de Inglés">
