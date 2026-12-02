@@ -80,14 +80,14 @@ const equipo = [
   },
 ];
 
-const autoresInvestigacion = document.querySelector('#autores-investigacion');
-if (autoresInvestigacion) {
+const integrantesProyecto = document.querySelector('#integrantes-proyecto');
+if (integrantesProyecto) {
   const lista = document.createElement('ul');
-  lista.className = 'research-authors';
+  lista.className = 'project-members';
   for (const persona of equipo) {
     const autor = document.createElement('li');
     autor.textContent = persona.nombre;
     lista.append(autor);
   }
-  autoresInvestigacion.replaceChildren(lista);
+  integrantesProyecto.replaceChildren(lista);
 }

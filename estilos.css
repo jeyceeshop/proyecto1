@@ -409,11 +409,12 @@ dialog::backdrop { background: #040b16b8; }
   font: 700 clamp(2.35rem, 6vw, 5.5rem) / 1.05 var(--titulares);
   text-wrap: balance;
 }
-.research-cover .eyebrow, .research-credit a { color: #a8efff; }
-.research-credit { display: grid; gap: 12px 28px; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 690px; margin-top: 28px; }
-.research-credit dt { color: #c6dbe8; font-size: .83rem; }
-.research-credit dd { font-weight: 650; }
-.research-credit a, .research-content p a:not(.button), .research-references a { text-decoration: underline; text-underline-offset: .18em; }
+.research-logo { display: block; width: clamp(88px, 12vw, 150px); height: auto; margin-bottom: 24px; }
+.project-credits a { color: #a8efff; }
+.project-credits { display: grid; gap: 12px 28px; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 690px; margin: 28px auto 0; text-align: start; }
+.project-credits dt { color: #c6dbe8; font-size: .83rem; }
+.project-credits dd { font-weight: 650; }
+.project-credits a, .research-content p a:not(.button), .research-references a { text-decoration: underline; text-underline-offset: .18em; }
 .research-layout { display: grid; gap: clamp(24px, 5vw, 64px); align-items: start; padding-block: 32px 72px; }
 .research-index {
   min-width: 0;
@@ -461,7 +462,7 @@ dialog::backdrop { background: #040b16b8; }
   .research-index { position: sticky; top: 89px; max-height: calc(100dvh - 105px); overflow: auto; scrollbar-width: thin; }
 }
 @media (max-width: 480px) {
-  .research-credit { grid-template-columns: 1fr; }
+  .project-credits { grid-template-columns: 1fr; }
 }
 
 #navegacion a[aria-current="page"] { font-weight: 750; }
@@ -540,7 +541,7 @@ dialog::backdrop { background: #040b16b8; }
   .menu-toggle { min-width: 44px; justify-content: center; }
 }
 
-.research-authors { margin: 0; padding: 0; list-style: none; }
+.project-members { margin: 0; padding: 0; list-style: none; }
 .team-skills { margin: 6px 0; padding-inline-start: 23px; list-style: disc; color: var(--secundario); }
 
 .english-portfolios {
