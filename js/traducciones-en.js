@@ -1,5 +1,15 @@
 // Catálogo en inglés de los textos de la interfaz y la investigación.
 const traduccionesIngles = {
+  "Portafolio de Habilidades Digitales · Julian Cueto": "Digital Skills Portfolio · Julian Cueto",
+  "Taller 1": "Workshop 1",
+  "Taller 5 · Mismo prompt, distintas IAs": "Workshop 5 · Same prompt, different AI tools",
+  "Taller 7 · Las ventas de TecnoPana": "Workshop 7 · TecnoPana sales",
+  "Taller de vectores": "Vectors workshop",
+  "Documento (DOCX)": "Document (DOCX)",
+  "Entrega (DOCX)": "Submission (DOCX)",
+  "Presentación (PPTX)": "Presentation (PPTX)",
+  "Respuestas (PDF)": "Answers (PDF)",
+  "Hoja de cálculo (XLSX)": "Spreadsheet (XLSX)",
   "Ampliar foto": "Enlarge photo",
   "Diapositiva de clase sobre el orden de los números enteros": "Class slide showing how integers are ordered",
   "Ejercicio resuelto de clasificación y equivalencia de fracciones": "Completed exercise on classifying fractions and finding equivalents",
