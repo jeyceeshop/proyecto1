@@ -137,7 +137,7 @@ if (document.querySelector('.home-modules')) {
     proteccion: 'ciberseguridad.html', glosario: 'ciberseguridad.html', fuentes: 'ciberseguridad.html',
     'sobre-mi': 'portafolio.html', habilidades: 'portafolio.html',
     evidencias: 'portafolio.html', 'linea-de-tiempo': 'portafolio.html',
-    reflexion: 'portafolio.html', contacto: 'portafolio.html',
+    reflexion: 'portafolio.html',
   };
   if (Object.hasOwn(rutas, seccion)) location.replace(rutas[seccion] + location.search + location.hash);
 }

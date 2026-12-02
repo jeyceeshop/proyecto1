@@ -15,7 +15,7 @@ Como alternativa, ejecuta `python -m http.server 8000` desde la raíz y abre el 
 - `index.html` es la portada del proyecto, con accesos ilustrados a los tres módulos.
 - `ciberseguridad.html` reúne la teoría, las amenazas y las referencias.
 - `laboratorio.html` contiene los ocho casos interactivos.
-- `portafolio.html` reúne el equipo, las habilidades, la galería, la línea de tiempo, la reflexión y el contacto.
+- `portafolio.html` reúne el equipo, las habilidades, la galería, la línea de tiempo y la reflexión.
 - `js/sitio.js` comparte la navegación móvil, el año del pie y los enlaces a secciones entre páginas.
 - `estilos.css` contiene la paleta y los estilos responsive. Cambia `--acento` para modificar el cian del sitio.
 - `js/main.js` contiene los datos editables de los cinco integrantes, las habilidades y la galería. También controla el menú móvil, el año y los filtros.

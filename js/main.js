@@ -87,14 +87,6 @@ function mostrarEquipo() {
       reflexion.append(elemento('p', traducir('Reflexión individual pendiente.')));
     }
     document.querySelector('#reflexiones').append(reflexion);
-
-    const contacto = elemento('article', '', 'card');
-    contacto.append(elemento('h3', nombre));
-    const correo = elemento('p');
-    correo.append(persona.correo ? enlace(persona.correo, `mailto:${persona.correo}`) : traducir('Correo institucional pendiente de autorización.'));
-    contacto.append(correo);
-    if (persona.linkedin) contacto.append(enlace('LinkedIn', persona.linkedin));
-    document.querySelector('#contactos').append(contacto);
   });
 }
 
